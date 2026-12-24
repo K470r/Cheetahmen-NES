@@ -41,7 +41,7 @@ class Rom:
         if len(f)!=n:raise SystemExit('banco %d: %d coincidencias de %s'%(b,len(f),patron))
         return f if n!=1 else f[0]
     def guardar(s,f):
-        h=bytes([0x4e,0x45,0x53,0x1a,16,16,0x11,0])+bytes(8)   # iNES, 256 KB PRG, 128 KB CHR, mapper 1
+        h=bytes([0x4e,0x45,0x53,0x1a,16,16,0x11,8])+bytes(8)   # NES 2.0, 256 KB PRG, 128 KB CHR, mapper 1, NTSC
         d=h+b''.join(s.b)+s.chr
         open(f,'wb').write(d);print(f,len(d),hashlib.sha1(d).hexdigest());return d
 CHRSET=0xffc0   # misma direccion en todos los bancos (zona sin uso)
@@ -136,7 +136,6 @@ d_ptr=$3e
 CONTADOR=[0x6e9,0x6ea,0x6ea,0x6eb,0x6eb,0x6ea]   # aviso de voz de cada banco
 DIAG=0xfeba
 VOZ=[0xf000]*5+[0xfb80]
-GAN=[.5,.5,.5,.5,.8,.8]
 def diagonal(r):
     """El original se queda con la primera direccion que coincide; aqui se atienden todas
     (sin opuestas a la vez) y la animacion avanza una sola vez por paso."""
@@ -217,22 +216,21 @@ salta: jmp ($000a)
             r.poner(n,a,bytes([0xad,puerto,3,0x4c,DIAG&255,DIAG>>8]))
 def musica(r):
     """La voz del golpe la tocaba la CPU en un bucle y la musica esperaba. Ahora la toca el canal DMC."""
-    from voz import voz_dmc
+    from voz import voz_dmc,VOZ_AJUSTE
     for n in range(6):
-        dat=voz_dmc(r.b[n],GAN[n]);V=VOZ[n];assert V%64==0
+        dat=voz_dmc(r.b[n],n);V=VOZ[n];assert V%64==0
         ini=r.buscar(n,'a9 0a 85 d8 a9 f0 85 d9',{0:1,1:1}.get(n,2));ini=ini if isinstance(ini,int) else ini[0]
         r.poner(n,V,dat)
         ev=CONTADOR[n];bucle=r.buscar(n,'f0 e3 48 a9 00 8d')      # BEQ bucle / PHA
         lazo=bucle+2-0x1d
         S=r.asm(n,ini,RAM+"""
-voz: ldx #$0e        ; rapida: golpeas
+voz: ldx #%d         ; rapida: golpeas
  cmp #1
  beq v1
- ldx #$0b        ; lenta: te golpean
+ ldx #%d         ; lenta: te golpean
 v1: stx $4010
  lda #0
  sta $%04x
- lda #$40
  sta $4011
  lda #$%02x
  sta $4012
@@ -297,7 +295,7 @@ man4: ldy $0342
 man5: pla
  tax
  rts
-"""%(ev,(V-0xc000)//64,(len(dat)-1)//16,lazo),max=0xd3)
+"""%(VOZ_AJUSTE[n][2],VOZ_AJUSTE[n][3],ev,(V-0xc000)//64,(len(dat)-1)//16,lazo),max=0xd3)
         r.poner(n,bucle+2,bytes([0x4c,S['voz']&255,S['voz']>>8]))
         r.poner(n,r.buscar(n,'a0 01 8c 16 40 88 8c 16 40'),bytes([0x4c,S['mandos']&255,S['mandos']>>8]))
         # $4015=$1F repetiria la voz al quitar la pausa

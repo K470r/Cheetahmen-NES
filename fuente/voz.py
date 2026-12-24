@@ -1,4 +1,5 @@
 """Convierte la voz original ($F000, tocada por CPU) a DMC de 1 bit."""
+from math import tanh
 def pcm(b):
     r=lambda a:b[a-0x8000]
     n=r(0xf000)|r(0xf001)<<8;t=r(0xf002);lv=r(0xf004);D=[r(0xf00a+i) for i in range(n)]
@@ -7,14 +8,19 @@ def pcm(b):
     for x in D:
         for _ in range(4):lv=(lv+d[x&3])&127;o.append(lv);x>>=2
     return o,158.0
-def voz_dmc(b,gan,ciclos=72):
+# por etapa: ciclos por bit, ganancia, valor de $4010 al golpear y al recibir
+VOZ_AJUSTE=[(54,2.5,15,12)]*2+[(54,1.3,15,12)]*2+[(72,1.7,14,11)]*2
+CENTRO=44;TOPE=50     # el DAC rinde mas cerca de 0; el limite suave evita recortes
+def voz_dmc(b,n):
+    ciclos,gan,_,_=VOZ_AJUSTE[n]
     s,c=pcm(b);med=sum(s)/len(s);m=int(len(s)*c/ciclos);x=[]
     for i in range(m):
         t=i*ciclos/c;k=int(t);f=t-k;a=s[min(k,len(s)-1)];z=s[min(k+1,len(s)-1)]
-        x.append((a+(z-a)*f-med)*gan+64)
-    x+=[64]*((-(m-8))%128)                             # largo 16n+1 bytes
+        x.append(min(127,max(0,tanh((a+(z-a)*f-med)*gan/TOPE)*TOPE+CENTRO)))
+    x+=[max(0,CENTRO-2*i) for i in range(24)]          # termina en 0: ruido y triangulo no quedan atenuados
+    x+=[0]*((-(len(x)-8))%128)                         # largo 16n+1 bytes
     # busqueda por haz corta: minimiza el error suavizado
-    H=[(0.0,64,0.0,None)]
+    H=[(0.0,0,0.0,None)]
     for v in x:
         N={}
         for e,l,g,h in H:

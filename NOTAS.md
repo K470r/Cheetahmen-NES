@@ -23,7 +23,7 @@ Direcciones de abajo: banco de la etapa 1 si no se dice otra cosa; en los demás
 - **Diagonal:** el bucle de mandos ($8B5C) se quedaba con la primera dirección. Ahora ($FEBA) atiende todas, sin opuestas, y anima una vez por paso.
 - **Música:** al golpear ($06E9=1) o recibir ($06E9=2; también al disparar en 5 y 6), el bucle principal ponía $4015=0 y tocaba la voz de $F000 por $4011 en un lazo de espera.
   Medido con cada tipo de enemigo de las seis etapas (58): silencio de 13 a 40 cuadros al golpear y de 22 a 36 al recibir. Pasa con todos. Después del arreglo: 0.
-  La voz va ahora por DMC: tasa $E al golpear, $B al recibir (misma relación de tono que el original).
+  La voz va ahora por DMC: tasas $F al golpear y $C al recibir (Aries y Hércules), $E y $B (Apolo).
   $4015=$1F al quitar la pausa pasa a $0F para no repetir la voz. La lectura de mandos se repite hasta coincidir, porque el DMC roba bits en consola real.
 - **Golpes:** $9E72 usaba una caja centrada (media anchura/altura) que también sirve para paredes. En la etapa 1 el jugador medía 12 píxeles de alto de 48.
   Atacar solo sumaba 8 píxeles a cada lado, sin llegar al arma ni al puño. Ahora hay cajas propias para cuerpo y arma, calculadas de los dibujos (fuente/golpes.py); las paredes no cambian.
@@ -34,8 +34,16 @@ Direcciones de abajo: banco de la etapa 1 si no se dice otra cosa; en los demás
 - pruebas/: copiar mapper1.js y mapper228.js a jsnes 3.1.0 y registrarlos; hace falta una llamada a TRACE por instrucción en cpu.js.
 - choque.mjs compara la rutina de golpes con un modelo; golpear.mjs mide el silencio; explora.mjs busca una ruta hasta el final de cada etapa.
 - **Texto de Apolo:** a su banco CHR (53) le faltaban las losas $E0-$FF en las dos mitades; se copian del 52.
-- **Voz DMC:** 673, 417 y 673 bytes (Aries, Hércules, Apolo). Suena a la misma altura, con menos volumen y algo más de grano. Dura menos que antes,
-  porque la NMI interrumpía el lazo original y lo alargaba (abeja, etapa 1: 13 cuadros contra unos 20).
+- **Voz DMC:** 913, 545 y 689 bytes (Aries, Hércules, Apolo). Empieza y termina en 0, porque un DMC alto atenúa el ruido y el triángulo.
+  Volumen medido con la mezcla del 2A03: queda a menos de 1 dB del original (la primera versión estaba 7 dB por debajo en Aries y Hércules).
+  Pierde algo de brillo por encima de 2,4 kHz. Dura menos que antes, porque la NMI interrumpía el lazo original y lo alargaba (abeja, etapa 1: 13 cuadros contra unos 20).
+- **Música:** mismas notas y mismo volumen que el original (comparada nota por nota). El motor es el mismo en todos los bancos; los efectos del juego son solo esas voces.
+
+## MiSTer
+- La cabecera es NES 2.0. Con iNES 1.0 el core avisa "No NES 2.0 header found, Defaulting to NTSC", pero carga igual.
+- Un .bps renombrado a .nes da ese mismo aviso y el core se queda en reinicio (visto en simulación).
+- pruebas/mister/: simulación con Verilator del core NES_MiSTer (ea77728): GameLoader, CPU, PPU, APU y MMC1 reales, memoria ideal. La ROM llega a la introducción con RAM en 00, FF y al azar.
+- Arranca en un MiSTer real (24 de diciembre de 2026).
 
 ## Otros errores vistos (sin tocar)
 - El juego no tiene final: al terminar la etapa 6 vuelve al menú.
