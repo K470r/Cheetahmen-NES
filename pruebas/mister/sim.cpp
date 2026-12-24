@@ -9,7 +9,8 @@ double sc_time_stamp(){return 0;}
 int main(int c,char**v){
  // sim rom salida cuadros relleno [teclas cuadro:mascara:dur,...] [capturas cada n]
  std::string out=v[2]; int nf=atoi(v[3]); std::string fill=v[4]; const char*keys=c>5?v[5]:""; int cada=c>6?atoi(v[6]):30; const char*antes=c>7?v[7]:"";
- Verilated::randReset(fill=="azar"?2:0); Verilated::randSeed(7);
+ Verilated::randReset(0); // la FPGA enciende con los registros en 0: al azar deja un sprite falso
+  Verilated::randSeed(7);
  Vtop*t=new Vtop; t->clk=0;t->downloading=0;t->loader_reset=0;t->file_input=0;t->loader_clk=0;t->arm_reset=0;t->cpu_din=0;t->ppu_din=0;t->joypad1_data=0;t->ppu_rst_behavior=0; std::vector<unsigned char> m(1<<25);
  srand(1); for(auto&x:m) x= fill=="ff"?255: fill=="azar"?rand()>>7:0;
  struct K{int f,m,d;}; std::vector<K> ks; {const char*p=keys; int f,mm,d,n; while(sscanf(p,"%d:%d:%d%n",&f,&mm,&d,&n)==3){ks.push_back({f,mm,d});p+=n;if(*p==',')p++;else break;}}
