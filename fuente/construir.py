@@ -873,6 +873,16 @@ a1: jmp $aba6
 """%(ini,fila))
     r.usado[1]-=set(range(a-0x8000,a-0x8000+3))
     r.poner(1,a,bytes([0x20,S['ini']&255,S['ini']>>8]));r.poner(1,av,bytes([0x20,S['avance']&255,S['avance']>>8]),viejo=b'\x20\xa6\xab')
+def encender(r):
+    """Al cargar un nivel o su tarjeta la pantalla se encendia a media imagen: ahora espera al intervalo vertical."""
+    for L in range(6):
+        z=r.buscar(L,'4c .. .. ea ea ea ea ea ea ea ea ea ea ea ea ea ea ea')+3
+        r.usado[L]-=set(range(z-0x8000,z-0x8000+15))
+        r.asm(L,z,"pha\nw: bit $2002\n bpl w\n pla\n sta $2001\n rts",max=15)
+        import re as _re
+        B=bytes(r.b[L]);c=bytes([0x20,z&255,z>>8])
+        a=_re.search(b'\x20..\xad\x3c\x03\x09\x18(\x8d\x01\x20)\x8d\x3c\x03\xad\x17\x03',B,_re.S).start(1);r.poner(L,a+0x8000,c)
+        a=B.index(bytes.fromhex('ad3c0309188d3c038d0120ad3b0329fc'))+8;r.poner(L,a+0x8000,c)
 def main():
     vol,sal=sys.argv[1],sys.argv[2];os.makedirs(sal,exist_ok=True);orig=open(vol,'rb').read()
     r=Rom(vol);separar(r)
@@ -881,7 +891,7 @@ def main():
     r=Rom(vol);separar(r);diagonal(r);musica(r)
     d=r.guardar(os.path.join(sal,'Cheetahmen-2-diagonal-musica.nes'))
     open(os.path.join(sal,'Cheetahmen-2-diagonal-musica.bps'),'wb').write(bps(orig,d))
-    r=Rom(vol);separar(r);diagonal(r);musica(r);golpes(r);texto_apolo(r);saltar(r);arena(r);vida(r);marcador(r);cuadro(r);bajada(r)
+    r=Rom(vol);separar(r);diagonal(r);musica(r);golpes(r);texto_apolo(r);saltar(r);arena(r);vida(r);marcador(r);cuadro(r);bajada(r);encender(r)
     d=r.guardar(os.path.join(sal,'Cheetahmen-3-completo.nes'))
     open(os.path.join(sal,'Cheetahmen-3-completo.bps'),'wb').write(bps(orig,d))
 if __name__=='__main__':main()
