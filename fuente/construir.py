@@ -765,6 +765,114 @@ p1: ldy #0
  rts
 cifras: .byte %s
 """%(I,z,w(f),w(k),','.join('$%02x'%x for x in N)),max=z-a)
+NMI=0xff78
+def cuadro(r):
+    """Escrituras a la pantalla en su sitio. El juego terminaba a veces la rutina de cuadro con el siguiente intervalo
+    vertical ya empezado: al reactivar la NMI entraba en el acto, tarde, y encendia la pantalla a media imagen. Ademas
+    volvia a escribir el desplazamiento despues de calcularlo, con la imagen ya saliendo. Ahora el desplazamiento se
+    escribe una vez, al principio, y un intervalo ya empezado se deja pasar."""
+    for L in range(6):
+        S=r.asm(L,NMI,"""
+nt=$07eb
+ini: sta $033b
+ sta $2000
+ and #3
+ sta nt
+ rts
+pon: lda $033b
+ sta $2000
+ and #3
+ sta nt
+ lda $0317
+ sta $2005
+ lda $0318
+ sta $2005
+ rts
+fin: lda $033b
+ ora #$80
+ sta $033b
+ ldx $5e
+ cpx #2
+ bne f1
+ and #$fc
+ ora nt
+f1: bit $2002
+ sta $2000
+ rts
+""",max=IRINTRO-NMI)
+        def va(a,n,viejo,n0=0):r.poner(L,a,bytes([0x20,S[n]&255,S[n]>>8])+b'\xea'*(len(bytes.fromhex(viejo))-3),viejo=bytes.fromhex(viejo))
+        a=r.buscar(L,'ad 02 20 ad 3b 03 29 7f 8d 3b 03 8d 00 20');va(a+8,'ini','8d3b038d0020')
+        a=r.buscar(L,'ad 3b 03 09 80 8d 3b 03 8d 00 20 68 a8');va(a,'fin','ad3b0309808d3b038d0020')
+        d='ad17038d0520ad18038d0520'
+        a=r.buscar(L,'ad 3b 03 8d 00 20 ad 17 03 8d 05 20 ad 18 03 8d 05 20');r.poner(L,a,bytes([0x4c,(a+18)&255,(a+18)>>8]),viejo=b'\xad\x3b\x03')
+        r.poner(L,a+3,b'\xea'*15,viejo=bytes.fromhex('8d0020'+d))
+        z=r.buscar(L,'a9 02 8d 14 40 ad 17 03 8d 05 20 ad 18 03 8d 05 20 ad 11 03 d0 10 ee 11 03 ad 73 06')+5;va(z,'pon',d)
+        a=r.buscar(L,'49 01 8d 3b 03 8d 00 20')+5;r.poner(L,a,b'\xea'*3,viejo=b'\x8d\x00\x20')
+        a=r.buscar(L,'ad 17 03 8d 05 20 ad 18 03 8d 05 20 ad 17 03 29 0f');r.poner(L,a,bytes([0x4c,(a+12)&255,(a+12)>>8])+b'\xea'*9,viejo=bytes.fromhex(d))
+        if L in(0,1,3,5):
+            a=r.buscar(L,'ad 17 03 8d 05 20 ad 18 03 8d 05 20 29 0f');r.poner(L,a,b'\xea'*9+b'\xad\x18\x03',viejo=bytes.fromhex(d))
+def bajada(r):
+    """Etapa 2, tramo de caida: con una sola pantalla de memoria la fila que asoma por abajo es la misma que sale por
+    arriba, y el juego no dibujaba la fila 15. Se veia una franja con colores cambiados que parecia un piso.
+    Ahora la primera pantalla se carga en la pagina 1, se cae hacia la 0 con el espejo horizontal del MMC1 y al
+    llegar abajo se vuelve al vertical; la fila 15 se dibuja antes de empezar a bajar."""
+    ini=r.buscar(1,'8d 3b 03 8d 00 20 29 03 8d eb 07 60')
+    av=r.buscar(1,'ad 73 06 29 10 d0 03 20 a6 ab')+7;fila=r.buscar(1,'ad 2f 03 18 69 0f 8d 8f 03')
+    a=r.buscar(1,'ad 02 20 ad 3b 03 29 7f 20 .. .. ea ea ea')+8
+    S=r.asm(1,0xf400,"""
+hecho=$07ec
+cae=$07ed
+ini: and #$fd
+ ldx $5e
+ cpx #1
+ beq carga
+ cpx #2
+ beq juega
+ cpx #3
+ beq sigue
+ cpx #4
+ beq sigue
+ ldx #0
+ stx cae
+normal: ldx #2
+ bne pone
+carga: ldx #0
+ stx hecho
+ stx cae
+ ldx $0313
+ beq normal
+ ldx #1
+ bne pone
+juega: ldx $0313
+ stx cae
+sigue: ldx cae
+ beq normal
+ ora #2
+ ldx #3
+pone: jsr $%04x
+ txa
+ sta $8000
+ lsr
+ sta $8000
+ lsr
+ sta $8000
+ lsr
+ sta $8000
+ lsr
+ sta $8000
+ rts
+avance: lda $0313
+ beq a1
+ lda hecho
+ ora $0318
+ ora $032f
+ bne a1
+ inc hecho
+ jmp $%04x
+a1: jmp $aba6
+"""%(ini,fila))
+    r.usado[1]-=set(range(a-0x8000,a-0x8000+3))
+    r.poner(1,a,bytes([0x20,S['ini']&255,S['ini']>>8]));r.poner(1,av,bytes([0x20,S['avance']&255,S['avance']>>8]),viejo=b'\x20\xa6\xab')
 def main():
     vol,sal=sys.argv[1],sys.argv[2];os.makedirs(sal,exist_ok=True);orig=open(vol,'rb').read()
     r=Rom(vol);separar(r)
@@ -773,7 +881,7 @@ def main():
     r=Rom(vol);separar(r);diagonal(r);musica(r)
     d=r.guardar(os.path.join(sal,'Cheetahmen-2-diagonal-musica.nes'))
     open(os.path.join(sal,'Cheetahmen-2-diagonal-musica.bps'),'wb').write(bps(orig,d))
-    r=Rom(vol);separar(r);diagonal(r);musica(r);golpes(r);texto_apolo(r);saltar(r);arena(r);vida(r);marcador(r)
+    r=Rom(vol);separar(r);diagonal(r);musica(r);golpes(r);texto_apolo(r);saltar(r);arena(r);vida(r);marcador(r);cuadro(r);bajada(r)
     d=r.guardar(os.path.join(sal,'Cheetahmen-3-completo.nes'))
     open(os.path.join(sal,'Cheetahmen-3-completo.bps'),'wb').write(bps(orig,d))
 if __name__=='__main__':main()
