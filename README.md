@@ -7,6 +7,9 @@ Arreglos para *The Cheetahmen* (The Action Gamemaster), el juego 52 de *Action 5
 ## Qué cambia
 
 - **ROM propia:** arranca directo en la introducción. En el menú, "MAIN MENU" pasa a ser "INTRO" y vuelve al principio de este juego.
+- **Botones:** B golpea o dispara y A salta (al revés que el original).
+- **Start** omite la introducción y el texto que presenta a cada Cheetahman.
+- **Barreras invisibles:** en la etapa 1 ya se camina por toda la arena dibujada, hasta el muro y hasta el horizonte.
 - **Diagonal:** el control atiende dos direcciones a la vez.
 - **Música:** ya no se calla al golpear o al recibir un golpe. El original tocaba la voz del golpe con la CPU, con la música apagada entre 13 y 40 cuadros. Ahora la voz va por el canal DMC, al mismo volumen que antes.
 - **Zonas de golpe:** salen de medir cada dibujo. El golpe llega hasta la punta del arma o el puño, y el cuerpo cubre al personaje.

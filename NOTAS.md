@@ -28,6 +28,13 @@ Direcciones de abajo: banco de la etapa 1 si no se dice otra cosa; en los demás
 - **Golpes:** $9E72 usaba una caja centrada (media anchura/altura) que también sirve para paredes. En la etapa 1 el jugador medía 12 píxeles de alto de 48.
   Atacar solo sumaba 8 píxeles a cada lado, sin llegar al arma ni al puño. Ahora hay cajas propias para cuerpo y arma, calculadas de los dibujos (fuente/golpes.py); las paredes no cambian.
   El disparo propio ya no se pierde por tocar al propio jugador. Tras un daño hay unos 40 cuadros sin daño.
+- **Botones:** B golpea o dispara y A salta. Se intercambian los bits 7 y 6 al leer cada mando ($0340 y $0342), así que las tablas del juego no cambian. La etapa 1 no tiene salto (es un plano libre), y allí A no hace nada.
+- **Start:** omite la introducción completa (banco 6, $F000). Pide verlo suelto antes y espera a que lo suelten, para que la misma pulsación no elija en el menú. También corta el texto que presenta a cada Cheetahman (bancos 0, 2 y 4, $FF53).
+- **Barreras invisibles de la etapa 1:** el jugador se paraba antes del borde dibujado de la arena. Eran tres errores:
+  1. La losa $2C (arena con la sombra del muro) y la $2D eran macizas. Ahora se pisan, y la que cierra es la línea del horizonte ($4A).
+  2. En el tramo de la escalera, $032F queda una fila por debajo de la real cuando $0318 es múltiplo de 16, que es donde se detiene la cámara. Se corrige al buscar la losa ($8FBC, rutina en $F3A0).
+  3. La primera pantalla de la tercera parte ($C996) tiene los datos una fila más arriba de como se ve, porque la dibuja el tramo vertical. El mapa $C067 usa ahora una copia corrida una fila ($F600).
+  En las otras cinco etapas todas las losas macizas usadas en los mapas se ven macizas.
 - **Dibujos corridos:** el ataque a la izquierda de la etapa 4 (sprite 16) y la 5 (sprite 13) se dibujaba 16 y 12 píxeles a la derecha.
 
 ## Pruebas
@@ -46,8 +53,10 @@ Direcciones de abajo: banco de la etapa 1 si no se dice otra cosa; en los demás
 - Arranca en un MiSTer real (24 de diciembre de 2026).
 
 ## Otros errores vistos (sin tocar)
+- Tocar a un enemigo lo mata y quita uno de los cuatro puntos de vida ($0334), que no se ven; al cuarto se pierde una vida. Es igual en el original.
 - El juego no tiene final: al terminar la etapa 6 vuelve al menú.
 
 ## Recorrido completo
 - explora.mjs (vida infinita; caer a un hoyo sí cuenta) llegó al final de las seis etapas con la ROM completa, incluido el jefe final. Cada etapa se probó por separado, entrando con el salto de banco normal.
+- Repetido con los botones nuevos y la etapa 1 sin barreras: las seis etapas se terminan otra vez.
 - Los saltos más justos están en la etapa 5, columnas 132 a 143, y son iguales que en el original.
