@@ -1,0 +1,35 @@
+# Cheetahmen (Action 52, juego 52): notas técnicas
+Volcado: sha1 0b5da363f74c7d3753fcd4891e9041a892287842, 1,5 MB PRG + 512 KB CHR, mapper 228 (NES 2.0).
+Direcciones de abajo: banco de la etapa 1 si no se dice otra cosa; en los demás bancos el código es casi igual, con otras direcciones (se buscan por patrón).
+
+## Mapa
+- Latch del mapper 228: A13 espejo, A12-11 chip, A10-6 página de 16 KB, A5 modo 16 KB, A3-0 + D1-0 banco CHR de 8 KB. El menú lanza el juego con $870D, dato 2.
+- Pares de páginas (32 KB): 16 etapa 1 y menú, 18 etapa 2 (Aries); 20 y 22 etapas 3 y 4 (Hércules); 24 y 26 etapas 5 y 6 (Apolo); 28 introducción (su mitad alta no se usa). La 30 es Ninja Assault, otro juego.
+- CHR usados: 0, 46-56 y 59.
+- $8012 cambia de banco: escribe en ($FE) y salta a $801E. Todo cambio de CHR ocurre dentro de la NMI.
+
+## ROM separada (MMC1, SLROM, 256K+128K, espejo vertical)
+- 32 KB por banco: 0-5 etapas, 6 introducción, 7 arranque en frío ($C000). $FFD8 vector de reinicio en todos, $FFE1 cambia banco (A=banco*2), $FFC0 pone CHR.
+- Zona sin uso en las seis etapas: $FEBA-$FFD7 (comprobado registrando lecturas).
+
+## Motor
+- Todo el juego corre en la NMI, por estado ($5E; 2 = jugando). El bucle principal solo lleva la música y las voces.
+- Objetos: $0490 cantidad; $0491+8*i: sprite, cuadro, reloj, x, y, a, b, banderas (bits 0-2 = tipo: 0 disparo enemigo, 1 enemigo, 2 disparo propio, 3-4 premio, 6-7 muriendo; $FF jugador).
+- Cabecera de etapa en ($C000). +$08 mandos (n, máscaras, rutinas), +$2A tabla de sprites, $C004/$C006 medias anchuras/alturas.
+- Mando $0340: A80 B40 Sel20 Start10 U8 D4 L2 R1. $0673: bit0 atacando, bit2 saltando. $64 caída. $0334 vida, $0330 vidas.
+- La etapa 1 es un plano libre; las demás tienen gravedad, y las 4 y 6 tienen escaleras (losa $12).
+
+## Arreglos
+- **Diagonal:** el bucle de mandos ($8B5C) se quedaba con la primera dirección. Ahora ($FEBA) atiende todas, sin opuestas, y anima una vez por paso.
+- **Música:** al golpear ($06E9=1) o recibir ($06E9=2; también al disparar en 5 y 6), el bucle principal ponía $4015=0 y tocaba la voz de $F000 por $4011 en un lazo de espera.
+  Medido con cada tipo de enemigo de las seis etapas (58): silencio de 13 a 40 cuadros al golpear y de 22 a 36 al recibir. Pasa con todos. Después del arreglo: 0.
+  La voz va ahora por DMC: tasa $E al golpear, $B al recibir (misma relación de tono que el original).
+  $4015=$1F al quitar la pausa pasa a $0F para no repetir la voz. La lectura de mandos se repite hasta coincidir, porque el DMC roba bits en consola real.
+- **Golpes:** $9E72 usaba una caja centrada (media anchura/altura) que también sirve para paredes. En la etapa 1 el jugador medía 12 píxeles de alto de 48.
+  Atacar solo sumaba 8 píxeles a cada lado, sin llegar al arma ni al puño. Ahora hay cajas propias para cuerpo y arma, calculadas de los dibujos (fuente/golpes.py); las paredes no cambian.
+  El disparo propio ya no se pierde por tocar al propio jugador. Tras un daño hay unos 40 cuadros sin daño.
+- **Dibujos corridos:** el ataque a la izquierda de la etapa 4 (sprite 16) y la 5 (sprite 13) se dibujaba 16 y 12 píxeles a la derecha.
+
+## Pruebas
+- pruebas/: copiar mapper1.js y mapper228.js a jsnes 3.1.0 y registrarlos; hace falta una llamada a TRACE por instrucción en cpu.js.
+- choque.mjs compara la rutina de golpes con un modelo; golpear.mjs mide el silencio; explora.mjs busca una ruta hasta el final de cada etapa.

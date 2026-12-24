@@ -1,0 +1,12 @@
+# nunca subir el juego ni datos extraidos
+*.nes
+*.unf
+*.chr
+*.bin
+*.ppm
+*.png
+*.wav
+st_*.json
+salida/
+__pycache__/
+node_modules/
