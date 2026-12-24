@@ -1,6 +1,6 @@
 // entra directo a cada etapa: ejecuta el salto de banco original
 import {mk,h} from './lib.mjs';
-export const TR={1:[0,0xac29],2:[1,0xab99],3:[2,0xac38],4:[3,0xac87],5:[4,0xadde]};
+export const TR={1:[0,0xac0f],2:[1,0xab96],3:[2,0xac2e],4:[3,0xac84],5:[4,0xadd4]};
 export function goLevel(rom,L,skip){ // via intro->menu->1 jugador->saltos
  const g=mk(rom);g.run(skip??3600,'');
  // esperar menu

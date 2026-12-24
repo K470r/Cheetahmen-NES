@@ -7,19 +7,23 @@ const pat=JSON.parse(fs.readFileSync('pats.json'))[[16,18,20,22,24,26][L]];const
 let nev=[0,0,0],salto=null,cur=0;
 globalThis.TRACE=c=>{const p=c.REG_PC;if(p===ev)nev[c.mem[EV]]++;else if(p===0xffe1)salto=c.REG_ACC>>1;};
 const sv=()=>zlib.deflateRawSync(g.save(),{level:1});const ld=b=>g.load(zlib.inflateRawSync(b).toString());
-const key=()=>{const m=g.m;return [m[0],m[1],m[0x313],m[0x32e],m[0x32f],m[0x315]>>4,m[0x316]>>4].join();};
-const A=[],seen=new Map();const add=(p)=>{const k=key();if(!seen.has(k)){seen.set(k,1);A.push({s:sv(),k,p,n:0,f:g.fr});return true;}return false;};
-g.run(10,'');add([]);const t0=Date.now();let fr=0,muertes={},fin=null,mapas=new Set();
-const AC=['R','R','R','RB','RB','RB','RA','A','UR','DR','D','U','L','LB','B','UL','DL','LA'];
+const jefe=()=>{const m=g.m;for(let i=1;i<m[0x490];i++)if(m[0x6c4+i]&128&&(m[0x498+8*i]&7)===1)return m[0x6c4+i]&127;return 99;};
+const key=()=>{const m=g.m;return [jefe(),m[0],m[1],m[0x313],m[0x32e],m[0x32f],m[0x315]>>3,m[0x316]>>3,m[0x673]&4].join();};
+const A=[],seen=new Map();let orden=[];
+const punt=()=>{const m=g.m,q=m[0]+','+m[1]+','+m[0x313];if(!orden.includes(q))orden.push(q);return (99-jefe())*100000+orden.indexOf(q)*10000+(m[0x313]?(255-m[0x32f])*16+(15-(m[0x316]>>4)):m[0x32e]*16+m[0x315]);};
+const firme=()=>{const m=g.m,y=m[0x316],c=m[0x32f],h0=m[0x334];for(let i=0;i<10;i++){m[0x334]=4;g.run(1,'');if(salto!==null||m[0x5e]!==2)return false;}return m[0x316]===y&&!m[0x64]||m[0x313]&&!m[0x64];};
+const add=(p)=>{const k=key();if(!seen.has(k)&&!g.m[0x64]&&!(g.m[0x673]&4)&&g.m[0x316]<(L==1?218:L==3&&g.m[0]===0x8a?180:226)&&firme()){seen.set(k,1);A.push({s:sv(),k,p:p&&p.k!==undefined?{k:'',n:10,a:p}:p,n:0,v:punt()});return true;}return false;};
+g.run(10,'');let _i=0;while((g.m[0x64]||g.m[0x673]&4)&&_i++<200)g.run(1);add([]);let top=[],tn=0,nA=0;if(process.argv[7]){A.length=0;seen.clear();orden=[];g.load(zlib.inflateRawSync(fs.readFileSync(process.argv[7])).toString());add([]);if(!A.length){seen.set(key(),1);A.push({s:sv(),k:key(),p:[],n:0,v:punt()});}}const t0=Date.now();let fr=0,muertes={},fin=null,mapas=new Set();
+const AV=['U','U','U','U','U','UA','A','RB','LB','R','L','UR','UL','B','U','RB','LB','U'];const AC=['R','R','R','RB','RB','RB','RA','A','UR','DR','D','U','L','LB','B','UL','DL','LA'];
 while(Date.now()-t0<seg*1000&&!fin){
- const c=rnd(3)?A[A.length-1-rnd(Math.min(40,A.length))]:A[rnd(A.length)];if(c.n++>40&&rnd(4))continue;ld(c.s);salto=null;let p=c.p;
- for(let i=0;i<10;i++){const k=AC[rnd(AC.length)],n=6+rnd(26);let dead=false;p={k,n,a:p};const vid=g.m[0x330];
+ let c;if(rnd(5)){if(!top.length||++tn%60==0)top=[...A].sort((a,b)=>b.v-a.v).slice(0,150);top.push(...A.slice(nA));nA=A.length;c=top[rnd(top.length)];}else c=A[rnd(A.length)];if(c.n++>60&&rnd(5))continue;ld(c.s);salto=null;let p=c.p;
+ for(let i=0;i<8;i++){const k=(g.m[0x313]?AV:jefe()<99&&rnd(2)?['A','A','B','L','R','LB','RB','LA','RA'].concat(AC):AC)[rnd(18)],n=rnd(5)?6+rnd(26):30+rnd(25);let dead=false;p={k,n,a:p};const vid=g.m[0x330];
   for(let f=0;f<n;f++){g.m[0x334]=4;g.run(1,k);fr++;const m=g.m;if(salto!==null){fin='banco '+salto;break;}
    if(m[0x5e]!==2){dead=true;break;}}
   if(fin)break;if(dead){const q=key();muertes[q]=(muertes[q]||0)+1;break;}
   mapas.add(h(g.m[1])+h(g.m[0])+'/'+g.m[0x313]+'/'+(g.m[0x32e]>>4));if(add(p))i=Math.max(0,i-2);}
 }
-const m=g.m;const ult=A.at(-1);console.log(tag,'etapa',L+1,'celdas',A.length,'cuadros',fr,'FIN',fin,'golpes/danos',nev.slice(1).join('/'),'mapas',[...mapas].join(' '));
+const m=g.m;const ult=fin?A.at(-1):A.reduce((a,b)=>b.v>a.v?b:a);fs.writeFileSync(`av_${tag}_${L}.z`,ult.s);if(fin)g.shot(`o/exf_${tag}_${L}.ppm`);console.log(tag,'etapa',L+1,'celdas',A.length,'cuadros',fr,'FIN',fin,'golpes/danos',nev.slice(1).join('/'),'mapas',[...mapas].join(' '));
 if(!fin)console.log('   ultima',ult.k,'muertes',Object.entries(muertes).sort((a,b)=>b[1]-a[1]).slice(0,4).map(x=>x.join(':')).join(' | '));
 // guarda la partida
 let s=[];for(let q=fin?p2(ult):ult.p;q&&q.k!==undefined;q=q.a)s.push([q.k,q.n]);function p2(u){return u.p;}

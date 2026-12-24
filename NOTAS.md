@@ -39,4 +39,7 @@ Direcciones de abajo: banco de la etapa 1 si no se dice otra cosa; en los demás
 
 ## Otros errores vistos (sin tocar)
 - El juego no tiene final: al terminar la etapa 6 vuelve al menú.
-- El letrero de etapa siempre cuenta desde la etapa 1 de cada banco si se entra por atajo; en partida normal no se ha revisado.
+
+## Recorrido completo
+- explora.mjs (vida infinita; caer a un hoyo sí cuenta) llegó al final de las seis etapas con la ROM completa, incluido el jefe final. Cada etapa se probó por separado, entrando con el salto de banco normal.
+- Los saltos más justos están en la etapa 5, columnas 132 a 143, y son iguales que en el original.
