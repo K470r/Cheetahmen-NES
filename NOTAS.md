@@ -32,15 +32,22 @@ Direcciones de abajo: banco de la etapa 1 si no se dice otra cosa; en los demás
 - **Start:** omite la introducción completa (banco 6, $F000). Pide verlo suelto antes y espera a que lo suelten, para que la misma pulsación no elija en el menú. También corta el texto que presenta a cada Cheetahman (bancos 0, 2 y 4, $FF53).
 - **Barreras invisibles de la etapa 1:** el jugador se paraba antes del borde dibujado de la arena. Eran tres errores:
   1. La losa $2C (arena con la sombra del muro) y la $2D eran macizas. Ahora se pisan, y la que cierra es la línea del horizonte ($4A).
-  2. En el tramo de la escalera, $032F queda una fila por debajo de la real cuando $0318 es múltiplo de 16, que es donde se detiene la cámara. Se corrige al buscar la losa ($8FBC, rutina en $F3A0).
+  2. En el tramo de la escalera los choques no contaban la fracción del desplazamiento vertical ($06E2 siempre en 0). Al subir con la cámara en marcha, Aries entraba en el muro y ninguna dirección lo sacaba. Pasa también en el original. Ahora $06E2 = (($0318-1) y 15)+1 (rutina en $F3A0).
   3. La primera pantalla de la tercera parte ($C996) tiene los datos una fila más arriba de como se ve, porque la dibuja el tramo vertical. El mapa $C067 usa ahora una copia corrida una fila ($F600).
   En las otras cinco etapas todas las losas macizas usadas en los mapas se ven macizas.
 - **Vida en pantalla:** el juego ya pone una marca por punto de vida ($0334, y $0337 el jugador 2) en la tabla de sprites, pero usa la losa $F4, que está vacía (en la etapa 4 es un trozo de caballo). Ahora usa la $FE, sin uso en las seis etapas, con un corazón propio y la paleta del jugador, que es igual en todas. Posición en la cabecera de etapa (+$1D y +$20): de 20,20 a 24,24, por el borde de los CRT.
   Medido en las seis etapas: tantas marcas como vida en todos los cuadros de juego.
+- **Vidas y puntaje:** $0330/$0331 vidas; $031B-$0320 y $0323-$0328 puntaje de seis cifras. El original solo los enseña en la tarjeta de nivel; la rutina para verlos jugando estaba apagada ($032B=0) y con las cifras vacías. En su lugar va una propia. Cada enemigo da 100 puntos, golpeado o tocado, y 400 en la etapa 4. No hay vida extra por puntos.
+  Van en tres renglones (y 24, 33 y 42) para no pasar de 8 sprites por línea.
+  En la etapa 4 no había losas libres: siete que llevan de 1 a 9 puntos se sustituyen por otras cuyo sobrante queda detrás del dibujo. Comprobado que los 238 dibujos se ven igual.
+- **Caída de la etapa 2:** el juego usa una sola pantalla de memoria al bajar y no dibuja la fila 15, así que se veía una franja con colores ajenos que parecía un piso. Ahora la primera pantalla se carga en la página 1, se baja con espejo horizontal (control del MMC1) y al llegar se vuelve al vertical.
+- **Escrituras a la pantalla:** el original volvía a escribir $2000 y $2005 después de calcular el desplazamiento, muchas veces con la imagen ya saliendo (hasta 11 % de los cuadros en la etapa 3). Ahora se escriben una vez al principio del cuadro ($FF78). También se dejan pasar los intervalos ya empezados, y al cargar un nivel la pantalla se enciende dentro del intervalo vertical.
 - **Dibujos corridos:** el ataque a la izquierda de la etapa 4 (sprite 16) y la 5 (sprite 13) se dibujaba 16 y 12 píxeles a la derecha.
 
 ## Pruebas
 - pruebas/: copiar mapper1.js y mapper228.js a jsnes 3.1.0 y registrarlos; hace falta una llamada a TRACE por instrucción en cpu.js.
+- El espejo horizontal de jsnes guarda la página 1 en $2800. Para probar cambios de espejo hay que llevar $2800 y $2C00 a $2400 en setMirroring, como en la consola.
+- atasco.mjs busca posiciones de las que no se puede salir; hud.mjs compara el marcador con la memoria; vb.mjs cuenta escrituras a la pantalla fuera del intervalo vertical.
 - choque.mjs compara la rutina de golpes con un modelo; golpear.mjs mide el silencio; explora.mjs busca una ruta hasta el final de cada etapa.
 - **Texto de Apolo:** a su banco CHR (53) le faltaban las losas $E0-$FF en las dos mitades; se copian del 52.
 - **Voz DMC:** 913, 545 y 689 bytes (Aries, Hércules, Apolo). Empieza y termina en 0, porque un DMC alto atenúa el ruido y el triángulo.
@@ -52,14 +59,16 @@ Direcciones de abajo: banco de la etapa 1 si no se dice otra cosa; en los demás
 - La cabecera es NES 2.0. Con iNES 1.0 el core avisa "No NES 2.0 header found, Defaulting to NTSC", pero carga igual.
 - Un .bps renombrado a .nes da ese mismo aviso y el core se queda en reinicio (visto en simulación).
 - pruebas/mister/: simulación con Verilator del core NES_MiSTer (ea77728): GameLoader, CPU, PPU, APU y MMC1 reales, memoria ideal. La ROM llega a la introducción con RAM en 00, FF y al azar.
+- En la simulación, la etapa 1 se ve igual que en el emulador durante unos 450 cuadros de juego, con enemigos.
 - Arranca en un MiSTer real (24 de diciembre de 2026).
 
 ## Otros errores vistos (sin tocar)
 - Tocar a un enemigo lo mata y quita uno de los cuatro puntos de vida ($0334); al cuarto se pierde una vida. Es igual en el original.
-- El marcador de puntos tiene el mismo problema que la vida (losas $F5-$FE vacías). Las vidas restantes no se dibujan durante la partida.
+- Hay un premio que da una vida extra (tipos 3 y 4, etapas 1, 3 y 5), pero no apareció en ningún recorrido.
 - El juego no tiene final: al terminar la etapa 6 vuelve al menú.
 
 ## Recorrido completo
 - explora.mjs (vida infinita; caer a un hoyo sí cuenta) llegó al final de las seis etapas con la ROM completa, incluido el jefe final. Cada etapa se probó por separado, entrando con el salto de banco normal.
 - Repetido con los botones nuevos y la etapa 1 sin barreras: las seis etapas se terminan otra vez.
+- Versión con vidas y puntaje: etapas 1 a 4 completas y el tramo final de la 5 y la 6.
 - Los saltos más justos están en la etapa 5, columnas 132 a 143, y son iguales que en el original.
