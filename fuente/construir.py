@@ -594,25 +594,24 @@ p1: lda #3          ; lo mismo que hace el juego al pulsarlo con el texto comple
 CUBO=0x4b
 def arena(r):
     """Etapa 1: Aries se paraba antes de llegar al borde dibujado de la arena, bajo el muro y bajo el cielo.
-    Tres causas: la franja de arena pegada al borde era maciza; en el tramo de la escalera la fila que se
-    prueba queda una por debajo de la dibujada cuando el desplazamiento es multiplo de 16; y la primera
+    Tres causas: la franja de arena pegada al borde era maciza; en el tramo de la escalera los choques
+    no contaban la fraccion del desplazamiento vertical ($06E2 siempre 0), y Aries se metia en el muro y quedaba preso; y la primera
     pantalla de la tercera parte tiene los datos una fila mas arriba de como se dibuja."""
     for t in (0x2c,0x2d):r.poner(0,0xd00e+t,b'\x06',viejo=b'\x05')
     r.poner(0,0xd00e+0x4a,b'\x09',viejo=b'\x08')  # la linea del horizonte cierra el paso; antes lo hacia la franja
     S=r.asm(0,0xf3a0,"""
-fila: lda $0313
- beq f1
+resto: lda $0313
+ beq r1
  lda $0318
+ sec
+ sbc #1
  and #$0f
- bne f1
- lda $0664
  clc
- adc #$01
- rts
-f1: lda $0664
+ adc #1
+r1: sta $06e2
  rts
 """)
-    for a in (0x8fbc,0x9003):r.poner(0,a,bytes([0x20,S['fila']&255,S['fila']>>8]),viejo=b'\xad\x64\x06')
+    r.poner(0,0x8da0,bytes([0x20,S['resto']&255,S['resto']>>8,0xea,0xea]),viejo=b'\xa9\x00\x8d\xe2\x06')
     p=r.b[0][0xc996-0x8000:0xca96-0x8000]
     r.poner(0,0xf600,bytes(p[:16]+p[:240]))
     t=0xc067+0x1c+2*r.b[0][r.b[0][0xc06d-0x8000]+256*r.b[0][0xc06e-0x8000]-0x8000]
