@@ -41,12 +41,16 @@ Direcciones de abajo: banco de la etapa 1 si no se dice otra cosa; en los demás
   Van en tres renglones (y 24, 33 y 42) para no pasar de 8 sprites por línea.
   En la etapa 4 no había losas libres: siete que llevan de 1 a 9 puntos se sustituyen por otras cuyo sobrante queda detrás del dibujo. Comprobado que los 238 dibujos se ven igual.
 - **Caída de la etapa 2:** el juego usa una sola pantalla de memoria al bajar y no dibuja la fila 15, así que se veía una franja con colores ajenos que parecía un piso. Ahora la primera pantalla se carga en la página 1, se baja con espejo horizontal (control del MMC1) y al llegar se vuelve al vertical.
+- **Reaparecer después de la escalera (etapas 1 y 4):** $0313 (1 = tramo vertical) solo se ponía al empezar la partida. Al morir en el tramo vertical, la etapa volvía al comienzo todavía en vertical. En el original eso no mataba, pero la corrección de $06E2 sí: el choque se leía una fila más abajo, en el hoyo de la salida, y se perdían todas las vidas seguidas. El juego ya lo corregía en las etapas 2 y 6; ahora también en la 1 y la 4 ($842C y $83FD, en lugar de una escritura repetida de $0373).
+- **Parado en el aire al bajar (etapa 2):** antes de mover el fondo, el juego mira si hay roca encima, como si se subiera ($ABBD). Al pasar bajo la plataforma triangular o la pared derecha, la pantalla dejaba de bajar y el jugador quedaba andando en el aire. También en el original. Ahora esa comprobación no se hace mientras se baja.
+  Además, en el borde derecho (x mayor de 239) se pisaban losas de la pantalla siguiente, que no se ven; el jugador ya no pasa de ahí en ese tramo ($917A y $B5FB).
 - **Escrituras a la pantalla:** el original volvía a escribir $2000 y $2005 después de calcular el desplazamiento, muchas veces con la imagen ya saliendo (hasta 11 % de los cuadros en la etapa 3). Ahora se escriben una vez al principio del cuadro ($FF78). También se dejan pasar los intervalos ya empezados, y al cargar un nivel la pantalla se enciende dentro del intervalo vertical.
 - **Dibujos corridos:** el ataque a la izquierda de la etapa 4 (sprite 16) y la 5 (sprite 13) se dibujaba 16 y 12 píxeles a la derecha.
 
 ## Pruebas
 - pruebas/: copiar mapper1.js y mapper228.js a jsnes 3.1.0 y registrarlos; hace falta una llamada a TRACE por instrucción en cpu.js.
 - El espejo horizontal de jsnes guarda la página 1 en $2800. Para probar cambios de espejo hay que llevar $2800 y $2C00 a $2400 en setMirroring, como en la consola.
+- reaparece.mjs mata al jugador en muchos puntos y compara la memoria al volver con la del comienzo; techo.mjs y barre.mjs buscan sitios donde la caída de la etapa 2 se detiene.
 - atasco.mjs busca posiciones de las que no se puede salir; hud.mjs compara el marcador con la memoria; vb.mjs cuenta escrituras a la pantalla fuera del intervalo vertical.
 - choque.mjs compara la rutina de golpes con un modelo; golpear.mjs mide el silencio; explora.mjs busca una ruta hasta el final de cada etapa.
 - **Texto de Apolo:** a su banco CHR (53) le faltaban las losas $E0-$FF en las dos mitades; se copian del 52.
@@ -70,5 +74,5 @@ Direcciones de abajo: banco de la etapa 1 si no se dice otra cosa; en los demás
 ## Recorrido completo
 - explora.mjs (vida infinita; caer a un hoyo sí cuenta) llegó al final de las seis etapas con la ROM completa, incluido el jefe final. Cada etapa se probó por separado, entrando con el salto de banco normal.
 - Repetido con los botones nuevos y la etapa 1 sin barreras: las seis etapas se terminan otra vez.
-- Versión con vidas y puntaje: etapas 1 a 4 completas y el tramo final de la 5 y la 6.
+- Versión 7: las seis etapas completas desde el comienzo; 320 muertes repartidas por las seis y 70 durante la caída de la etapa 2, sin muertes solas al volver; 3 450 caídas en la etapa 2 sin quedarse en el aire; 116 golpes sin cortar la música.
 - Los saltos más justos están en la etapa 5, columnas 132 a 143, y son iguales que en el original.

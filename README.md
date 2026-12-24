@@ -12,6 +12,8 @@ Arreglos para *The Cheetahmen* (The Action Gamemaster), el juego 52 de *Action 5
 - **Vida, vidas y puntaje en pantalla:** arriba a la izquierda. El original solo enseñaba las vidas y el puntaje en la tarjeta de nivel, y la vida nunca.
 - **Etapa 1:** Aries ya no queda atrapado en el muro junto a la escalera.
 - **Etapa 2:** al caer se ve el fondo completo, sin la franja de dibujos rotos.
+- **Reaparecer:** morir en la escalera de la etapa 1 ya no hace perder todas las vidas seguidas.
+- **Caída de la etapa 2:** Aries ya no se queda andando en el aire bajo las rocas.
 - **Fondo estable:** el desplazamiento ya no cambia a media imagen.
 - **Barreras invisibles:** en la etapa 1 ya se camina por toda la arena dibujada, hasta el muro y hasta el horizonte.
 - **Diagonal:** el control atiende dos direcciones a la vez.
