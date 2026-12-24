@@ -3,8 +3,9 @@
 Uso: python3 construir.py action52.nes carpeta_salida
 Escribe tres ROM con su parche BPS desde el volcado:
  1 separado          solo el juego 52, en MMC1, con la jugabilidad original
- 2 diagonal-musica   + camina en diagonal, + la musica no se corta al golpear
- 3 completo          + zonas de golpe nuevas y texto de Apolo"""
+ 2 diagonal-musica   + camina en diagonal, + la musica no se corta al golpear, + B golpea y A salta
+ 3 completo          + zonas de golpe nuevas, texto de Apolo, Start omite la introduccion,
+                      bordes visibles en la etapa 1"""
 import sys,os,hashlib,re
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from asm6502 import assemble
@@ -278,7 +279,8 @@ man2: dec d_n
  bne man1
 man3: ldy $0340
  sty $0341
- lda d_p1
+ ldx d_p1
+ jsr botones
  sta $0340
  cmp $0341
  bne man4
@@ -286,7 +288,8 @@ man3: ldy $0340
  sta $0348
 man4: ldy $0342
  sty $0343
- lda d_p2
+ ldx d_p2
+ jsr botones
  sta $0342
  cmp $0343
  bne man5
@@ -294,6 +297,17 @@ man4: ldy $0342
  sta $0349
 man5: pla
  tax
+ rts
+; B golpea y A salta: se cambian los bits 7 y 6
+botones: txa
+ and #$c0
+ beq bot1
+ cmp #$c0
+ beq bot1
+ txa
+ eor #$c0
+ rts
+bot1: txa
  rts
 """%(VOZ_AJUSTE[n][2],VOZ_AJUSTE[n][3],ev,(V-0xc000)//64,(len(dat)-1)//16,lazo),max=0xd3)
         r.poner(n,bucle+2,bytes([0x4c,S['voz']&255,S['voz']>>8]))
@@ -512,6 +526,8 @@ def texto_apolo(r):
         for t in range(0xe0,0x100):
             k=mitad+t*16;assert not any(r.chr[d+k:d+k+16])
             r.chr[d+k:d+k+16]=r.chr[o+k:o+k+16]
+# ---------------------------------------------------------------- etapa 4
+LIBRE=0xff53         # detras de la rutina diagonal, en las seis etapas
 def main():
     vol,sal=sys.argv[1],sys.argv[2];os.makedirs(sal,exist_ok=True);orig=open(vol,'rb').read()
     r=Rom(vol);separar(r)
