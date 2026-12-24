@@ -528,6 +528,69 @@ def texto_apolo(r):
             r.chr[d+k:d+k+16]=r.chr[o+k:o+k+16]
 # ---------------------------------------------------------------- etapa 4
 LIBRE=0xff53         # detras de la rutina diagonal, en las seis etapas
+def saltar(r):
+    """Start omite la introduccion y tambien el texto que presenta a cada Cheetahman."""
+    a=r.buscar(INTRO,'4c 03 82 18 82 ae 82')
+    r.asm(INTRO,0xf000,"""
+visto=$06f0         ; 1 cuando Start ya se vio suelto
+ jsr start
+ bne puls
+ lda #1
+ sta visto
+sigue: jmp $8203
+puls: lda visto
+ beq sigue
+ lda #0
+ sta $2001
+ sta $4015
+suelta: jsr start   ; espera a que lo suelten, para no elegir de una vez en el menu
+ bne suelta
+ ldx #0
+s1: dex
+ bne s1
+ jsr start
+ bne suelta
+ jmp $83a6          ; final normal de la introduccion
+start: ldx #1
+ stx $4016
+ dex
+ stx $4016
+ ldx #4
+s2: lda $4017
+ sta visto+1
+ lda $4016
+ ora visto+1
+ and #3
+ dex
+ bne s2
+ tax
+ rts
+""".replace('visto+1','$06f1'),max=0x80)
+    r.poner(INTRO,a,bytes([0x4c,0,0xf0]))
+    for n in (0,2,4):
+        a=r.buscar(n,'8d 17 03 8d 18 03 20 .. .. 60')+6
+        v=r.b[n][a-0x7fff]|r.b[n][a-0x7ffe]<<8
+        m=r.buscar(n,'a9 00 8d 48 03 20 .. .. ad 48 03',2)[0]+5
+        lee=r.b[n][m-0x7fff]|r.b[n][m-0x7ffe]<<8
+        r.asm(n,LIBRE,"""
+ lda #0
+ sta $0348
+ jsr $%04x
+ lda $0341
+ eor #$ff
+ and $0340
+ and #$10        ; Start recien pulsado
+ bne p1
+ jmp $%04x
+p1: lda #3          ; lo mismo que hace el juego al pulsarlo con el texto completo
+ sta $5e
+ lda #0
+ sta $5f
+ sta $033d
+ rts
+"""%(lee,v),max=IRINTRO-LIBRE)
+        r.poner(n,a,bytes([0x20,LIBRE&255,LIBRE>>8]))
+CUBO=0x4b
 def main():
     vol,sal=sys.argv[1],sys.argv[2];os.makedirs(sal,exist_ok=True);orig=open(vol,'rb').read()
     r=Rom(vol);separar(r)
@@ -536,7 +599,7 @@ def main():
     r=Rom(vol);separar(r);diagonal(r);musica(r)
     d=r.guardar(os.path.join(sal,'Cheetahmen-2-diagonal-musica.nes'))
     open(os.path.join(sal,'Cheetahmen-2-diagonal-musica.bps'),'wb').write(bps(orig,d))
-    r=Rom(vol);separar(r);diagonal(r);musica(r);golpes(r);texto_apolo(r)
+    r=Rom(vol);separar(r);diagonal(r);musica(r);golpes(r);texto_apolo(r);saltar(r)
     d=r.guardar(os.path.join(sal,'Cheetahmen-3-completo.nes'))
     open(os.path.join(sal,'Cheetahmen-3-completo.bps'),'wb').write(bps(orig,d))
 if __name__=='__main__':main()
