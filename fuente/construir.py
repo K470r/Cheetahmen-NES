@@ -5,7 +5,8 @@ Escribe tres ROM con su parche BPS desde el volcado:
  1 separado          solo el juego 52, en MMC1, con la jugabilidad original
  2 diagonal-musica   + camina en diagonal, + la musica no se corta al golpear, + B golpea y A salta
  3 completo          + zonas de golpe nuevas, texto de Apolo, Start omite la introduccion,
-                      etapa 1 sin barreras invisibles, vida en pantalla"""
+                      etapa 1 sin barreras invisibles, vida, vidas y puntaje en pantalla,
+                      escrituras a la pantalla en su sitio"""
 import sys,os,hashlib,re
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from asm6502 import assemble
@@ -633,6 +634,138 @@ def vida(r):
             r.poner(L,d+1,bytes([MARCA]),viejo=b'\xf4');r.poner(L,d+6,b'\x00',viejo=bytes([pal]))
         H=r.b[L][0x4000]|r.b[L][0x4001]<<8
         r.poner(L,H+0x1d,bytes([24,24]),viejo=b'\x14\x14');r.poner(L,H+0x20,bytes([24,24]),viejo=b'\x14\x14')
+def losa(r,L,t,filas):
+    """filas de 8 caracteres: . nada, K negro, B blanco, Y amarillo (paleta 0 de sprites, la del jugador)."""
+    v={'.':0,'K':1,'B':2,'Y':3};o=(L+1)*0x2000+t*16;assert not any(r.chr[o:o+16]),'losa ocupada'
+    r.chr[o:o+16]=bytes(sum((v[f[x]]>>k&1)<<7-x for x in range(8)) for k in(0,1) for f in filas)
+CIFRAS=("0110 1001 1001 1001 1001 0110","0100 1100 0100 0100 0100 1110","1110 0001 0110 1000 1000 1111",
+        "1110 0001 0110 0001 0001 1110","1001 1001 1111 0001 0001 0001","1111 1000 1110 0001 0001 1110",
+        "0110 1000 1110 1001 1001 0110","1111 0001 0010 0010 0100 0100","0110 1001 0110 1001 1001 0110",
+        "0110 1001 1001 0111 0001 0110")
+def cifra(n):
+    """trazo blanco de 4x6 con borde negro alrededor."""
+    P={(x+1,y+1) for y,f in enumerate(CIFRAS[n].split()) for x in range(4) if f[x]=='1'}
+    return [''.join('B' if (x,y) in P else 'K' if any((x+a,y+b) in P for a in(-1,0,1) for b in(-1,0,1)) else '.' for x in range(8)) for y in range(8)]
+CARA=("KK...KK.","KYK.KYK.","KYYKYYK.","KYYYYYK.","KYKYKYK.","KYYYYYK.",".KYBYK..","..KKK...")
+def sitio_etapa4(r):
+    """En la etapa 4 casi todas las losas de sprite estan en uso. Siete llevan solo de 1 a 9 puntos: se sustituyen por
+    otra losa cuyos puntos sobrantes quedan detras del propio dibujo, asi que en pantalla sale lo mismo."""
+    b=r.b[3];q8=lambda a:b[a-0x8000];q16=lambda a:q8(a)|q8(a+1)<<8;t=q16(q16(0xc000)+0x2a);n=q16(0xc006)-q16(0xc004)
+    #  losa vieja: nueva, cambio de giro, dx, dy
+    C={0x16:(0x17,0x40,7,0),0x65:(0x0d,0x40,-7,0),0x51:(0x41,0,4,0),0x9d:(0x9c,0x40,-7,0),0xa5:(0x8a,0xc0,-5,-1),
+       0x27:(0x07,0,5,-4),0x84:(0x83,0,1,0)}
+    listas=set()
+    for i in range(n):
+        a=q16(t+2*i)
+        if a<0x8000 or not 0<q8(a)<12:continue
+        listas|={q16(a+4+2*k) for k in range(q8(a))}
+    for q in sorted(x for x in listas if x>=0x8000 and q8(x)<=40):
+        E=[bytes(q8(q+1+4*j+z) for z in range(4)) for j in range(q8(q))];A=[];Z=[]
+        for y,l,at,x in E:
+            if l in C:
+                nl,g,dx,dy=C[l]
+                if at&0x40 and l in(0x16,0x65):dx=-dx
+                Z.append(bytes([(y+dy)&255,nl,at^g,(x+dx)&255]))
+            else:A.append(bytes([y,l,at,x]))
+        if Z:
+            r.usado[3]-=set(range(q+1-0x8000,q+1-0x8000+4*len(E)))   # golpes() ya corrigio aqui la posicion de uno
+            r.poner(3,q+1,b''.join(A+Z),viejo=b''.join(E))
+    for l in list(C)+[0x9b]:r.chr[4*0x2000+l*16:4*0x2000+l*16+16]=bytes(16)
+def marcador(r):
+    """Vidas y puntaje del jugador que juega, junto a los corazones. El juego tenia una rutina para el puntaje, apagada y
+    con las cifras vacias; en su lugar va esta, que usa el mismo reparto de parpadeo que el resto. Tres renglones, corazones, vidas y
+    puntaje, para no pasar de 8 sprites por linea cuando ademas hay un enemigo o el jugador a esa altura."""
+    sitio_etapa4(r)
+    for L in range(6):
+        N=[0x9b,0xfc,0xfd,0xff,0x16,0x51,0x65,0x9d,0xa5,0x27] if L==3 else list(range(0xf4,0xfe))
+        I=0x84 if L==3 else 0xf3
+        for n in range(10):losa(r,L,N[n],cifra(n))
+        losa(r,L,I,CARA)
+        a=r.buscar(L,'ad 2b 03 d0 03 4c');z=r.buscar(L,'ad 73 06 29 10 f0 03 4c .. .. ad 2c 03 f0 08 ad 52 03')
+        f=r.buscar(L,'a5 44 18 69 04 90 03 4c',4)[0]+8;w=lambda d:r.b[L][d-0x8000]|r.b[L][d-0x7fff]<<8
+        k=r.buscar(L,'a4 44 20 .. .. d0 24',2)[0]+3
+        r.asm(L,a,"""
+losa=$0302
+px=$0303
+py=$0304
+cual=$0305
+ lda #33
+ sta py
+ lda #24
+ sta px
+ lda #$%02x
+ jsr pon
+ bcs lleno
+ ldx $032c
+ lda $0330,x
+ cmp #10
+ bcc v1
+ lda #9
+v1: tax
+ lda cifras,x
+ jsr pon
+ bcs lleno
+ lda #42
+ sta py
+ lda #24
+ sta px
+ lda $032c
+ asl
+ asl
+ asl
+ adc #1
+ sta cual
+otra: ldx cual
+ lda $031a,x
+ bne dib
+ ldy px
+ cpy #24
+ bne dib
+ txa
+ and #7
+ cmp #6
+ bne salta
+ lda #0
+dib: tax
+ lda cifras,x
+ jsr pon
+ bcs lleno
+salta: inc cual
+ lda cual
+ and #7
+ cmp #7
+ bne otra
+ jmp $%04x
+lleno: jmp $%04x
+pon: sta losa
+ lda py
+ ldy $44
+ jsr $%04x
+ bne oculta
+ lda py
+ bne p1
+oculta: lda #$f8
+p1: ldy #0
+ sta ($44),y
+ iny
+ lda losa
+ sta ($44),y
+ iny
+ lda #0
+ sta ($44),y
+ iny
+ lda px
+ sta ($44),y
+ clc
+ adc #8
+ sta px
+ lda $44
+ clc
+ adc #4
+ sta $44
+ rts
+cifras: .byte %s
+"""%(I,z,w(f),w(k),','.join('$%02x'%x for x in N)),max=z-a)
 def main():
     vol,sal=sys.argv[1],sys.argv[2];os.makedirs(sal,exist_ok=True);orig=open(vol,'rb').read()
     r=Rom(vol);separar(r)
@@ -641,7 +774,7 @@ def main():
     r=Rom(vol);separar(r);diagonal(r);musica(r)
     d=r.guardar(os.path.join(sal,'Cheetahmen-2-diagonal-musica.nes'))
     open(os.path.join(sal,'Cheetahmen-2-diagonal-musica.bps'),'wb').write(bps(orig,d))
-    r=Rom(vol);separar(r);diagonal(r);musica(r);golpes(r);texto_apolo(r);saltar(r);arena(r);vida(r)
+    r=Rom(vol);separar(r);diagonal(r);musica(r);golpes(r);texto_apolo(r);saltar(r);arena(r);vida(r);marcador(r)
     d=r.guardar(os.path.join(sal,'Cheetahmen-3-completo.nes'))
     open(os.path.join(sal,'Cheetahmen-3-completo.bps'),'wb').write(bps(orig,d))
 if __name__=='__main__':main()
