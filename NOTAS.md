@@ -74,5 +74,5 @@ Direcciones de abajo: banco de la etapa 1 si no se dice otra cosa; en los demás
 ## Recorrido completo
 - explora.mjs (vida infinita; caer a un hoyo sí cuenta) llegó al final de las seis etapas con la ROM completa, incluido el jefe final. Cada etapa se probó por separado, entrando con el salto de banco normal.
 - Repetido con los botones nuevos y la etapa 1 sin barreras: las seis etapas se terminan otra vez.
-- Versión 7: las seis etapas completas desde el comienzo; 320 muertes repartidas por las seis y 70 durante la caída de la etapa 2, sin muertes solas al volver; 3 450 caídas en la etapa 2 sin quedarse en el aire; 116 golpes sin cortar la música.
+- Versión 7: las seis etapas completas desde el comienzo; 380 muertes repartidas por las seis y 70 durante la caída de la etapa 2, sin muertes solas al volver; 3 450 caídas en la etapa 2 sin quedarse en el aire; 116 golpes sin cortar la música.
 - Los saltos más justos están en la etapa 5, columnas 132 a 143, y son iguales que en el original.
