@@ -870,9 +870,30 @@ avance: lda $0313
  inc hecho
  jmp $%04x
 a1: jmp $aba6
+techo: lda $0313
+ beq t1
+ lda #0
+ sta $0372
+ rts
+t1: jmp $8cc5
+borde: lda $0313
+ beq o1
+ lda $0315
+ cmp #240
+ bcc o2
+ lda $06e5
+ sta $0315
+ sta $0494
+o2: lda $0313
+o1: rts
 """%(ini,fila))
     r.usado[1]-=set(range(a-0x8000,a-0x8000+3))
     r.poner(1,a,bytes([0x20,S['ini']&255,S['ini']>>8]));r.poner(1,av,bytes([0x20,S['avance']&255,S['avance']>>8]),viejo=b'\x20\xa6\xab')
+    # antes de mover el fondo el juego miraba si habia roca encima, como si se subiera: al bajar por debajo de una
+    # roca la pantalla se detenia y el jugador quedaba andando en el aire
+    r.poner(1,0xabbd,bytes([0x20,S['techo']&255,S['techo']>>8,0xea,0xea,0xea]),viejo=bytes.fromhex('ad130320c58c'))
+    # y en el borde derecho de la pantalla el jugador pisaba losas de la pantalla siguiente, que no se ven
+    for a in(0x917a,0xb5fb):r.poner(1,a,bytes([0x20,S['borde']&255,S['borde']>>8]),viejo=b'\xad\x13\x03')
 def encender(r):
     """Al cargar un nivel o su tarjeta la pantalla se encendia a media imagen: ahora espera al intervalo vertical."""
     for L in range(6):
@@ -883,6 +904,14 @@ def encender(r):
         B=bytes(r.b[L]);c=bytes([0x20,z&255,z>>8])
         a=_re.search(b'\x20..\xad\x3c\x03\x09\x18(\x8d\x01\x20)\x8d\x3c\x03\xad\x17\x03',B,_re.S).start(1);r.poner(L,a+0x8000,c)
         a=B.index(bytes.fromhex('ad3c0309188d3c038d0120ad3b0329fc'))+8;r.poner(L,a+0x8000,c)
+def reaparecer(r):
+    """Etapas 1 y 4: quien moria en el tramo vertical reaparecia al comienzo con la etapa aun en vertical ($0313=1), caia
+    en el hoyo de la salida y perdia todas las vidas seguidas. En la 2 y la 6 el juego ya lo pone en su sitio al
+    cargar; aqui se hace igual, en lugar de una escritura repetida de $0373."""
+    for L in(0,3):
+        a=r.buscar(L,'a9 00 8d 17 03 8d 18 03 8d 73 03 8d')+8
+        assert re.search(rb'\x8d\x73\x03',bytes(r.b[L][a-0x8000-60:a-0x8000]))
+        r.poner(L,a,b'\x8d\x13\x03',viejo=b'\x8d\x73\x03')
 def main():
     vol,sal=sys.argv[1],sys.argv[2];os.makedirs(sal,exist_ok=True);orig=open(vol,'rb').read()
     r=Rom(vol);separar(r)
@@ -891,7 +920,7 @@ def main():
     r=Rom(vol);separar(r);diagonal(r);musica(r)
     d=r.guardar(os.path.join(sal,'Cheetahmen-2-diagonal-musica.nes'))
     open(os.path.join(sal,'Cheetahmen-2-diagonal-musica.bps'),'wb').write(bps(orig,d))
-    r=Rom(vol);separar(r);diagonal(r);musica(r);golpes(r);texto_apolo(r);saltar(r);arena(r);vida(r);marcador(r);cuadro(r);bajada(r);encender(r)
+    r=Rom(vol);separar(r);diagonal(r);musica(r);golpes(r);texto_apolo(r);saltar(r);arena(r);vida(r);marcador(r);cuadro(r);bajada(r);encender(r);reaparecer(r)
     d=r.guardar(os.path.join(sal,'Cheetahmen-3-completo.nes'))
     open(os.path.join(sal,'Cheetahmen-3-completo.bps'),'wb').write(bps(orig,d))
 if __name__=='__main__':main()
