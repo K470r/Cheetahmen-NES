@@ -1,6 +1,6 @@
 // prueba la rutina de golpes contra un modelo en JS con posiciones al azar
 import {mk} from './lib.mjs';import fs from 'fs';
-const rom='out/Cheetahmen-3-golpes.nes';const ent=[0x9e72,0x9e17,0x9dbb,0x9ec6,0x9e9e,0x9eab];
+const rom='out/Cheetahmen-3-completo.nes';const ent=[0x9e72,0x9e17,0x9dbb,0x9ec6,0x9e9e,0x9eab];
 const L=+process.argv[2];const g=mk(rom);g.load(fs.readFileSync(`st_go_${L}.json`,'utf8'));const {c,a}=JSON.parse(fs.readFileSync('cajas.json'))[L];
 const cpu=g.nes.cpu,m=g.m;g.nes.cpu.write(0x2000,0);let bad=0,hit=0,maxc=0;const R=n=>Math.random()*n|0;
 for(let t=0;t<4000;t++){const n=2+R(4);m[0x490]=n;const atq=R(2);m[0x673]=atq;m[0x7c1]=R(3)?0:5;const pl=R(3)>0;m[0x671]=pl?1:2;

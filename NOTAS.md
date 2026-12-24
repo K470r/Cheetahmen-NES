@@ -33,3 +33,10 @@ Direcciones de abajo: banco de la etapa 1 si no se dice otra cosa; en los demás
 ## Pruebas
 - pruebas/: copiar mapper1.js y mapper228.js a jsnes 3.1.0 y registrarlos; hace falta una llamada a TRACE por instrucción en cpu.js.
 - choque.mjs compara la rutina de golpes con un modelo; golpear.mjs mide el silencio; explora.mjs busca una ruta hasta el final de cada etapa.
+- **Texto de Apolo:** a su banco CHR (53) le faltaban las losas $E0-$FF en las dos mitades; se copian del 52.
+- **Voz DMC:** 673, 417 y 673 bytes (Aries, Hércules, Apolo). Suena a la misma altura, con menos volumen y algo más de grano. Dura menos que antes,
+  porque la NMI interrumpía el lazo original y lo alargaba (abeja, etapa 1: 13 cuadros contra unos 20).
+
+## Otros errores vistos (sin tocar)
+- El juego no tiene final: al terminar la etapa 6 vuelve al menú.
+- El letrero de etapa siempre cuenta desde la etapa 1 de cada banco si se entra por atajo; en partida normal no se ha revisado.

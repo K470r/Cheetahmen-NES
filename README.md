@@ -12,6 +12,7 @@ Arreglos para *The Cheetahmen* (The Action Gamemaster), el juego 52 de *Action 5
 - **Zonas de golpe:** salen de medir cada dibujo. El golpe llega hasta la punta del arma o el puño, y el cuerpo cubre al personaje.
 - **Tras recibir un golpe** hay un momento sin daño, para que un jefe no quite toda la vida de una vez.
 - **Dibujos corridos:** Hércules (etapa 4) y Apolo (etapa 5) ya no saltan de lado al atacar a la izquierda.
+- **Texto de Apolo:** su presentación salía sin letras y ahora se lee.
 
 ## Aplicar el parche
 
@@ -46,6 +47,7 @@ iNES, mapper 1 (MMC1, SLROM), 256 KB PRG + 128 KB CHR, sin RAM extra ni batería
 ## Carpetas
 
 - `fuente/`: el código de los arreglos y un ensamblador 6502 pequeño.
-- `parche/`: el parche BPS. Copia del volcado lo que ya existe en él. Lleva dentro el código nuevo y las tres voces de golpe convertidas a DMC.
+- `parche/`: el parche BPS. Copia del volcado lo que ya existe en él. Lleva dentro el código nuevo.
+  **Ojo antes de hacer público el repositorio:** también lleva 1 763 bytes de las tres voces de golpe, recodificadas a DMC desde el sonido original. Los programas de `fuente/` no las llevan: las sacan de tu volcado.
 - `pruebas/`: herramientas de medición con jsnes 3.1.0.
 - `NOTAS.md`: notas técnicas.

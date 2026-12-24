@@ -4,7 +4,7 @@ Uso: python3 construir.py action52.nes carpeta_salida
 Escribe tres ROM con su parche BPS desde el volcado:
  1 separado          solo el juego 52, en MMC1, con la jugabilidad original
  2 diagonal-musica   + camina en diagonal, + la musica no se corta al golpear
- 3 golpes            + zonas de golpe nuevas (la version completa)"""
+ 3 completo          + zonas de golpe nuevas y texto de Apolo"""
 import sys,os,hashlib,re
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from asm6502 import assemble
@@ -113,8 +113,10 @@ limpia: sta $00,x
  jmp $%04x
 """%(INTRO*2,CAMBIA))
     # "MAIN MENU" -> "INTRO": vuelve al principio de este cartucho
-    r.poner(0,0xa87e,bytes([0x4c,IRINTRO&255,IRINTRO>>8]),viejo=bytes.fromhex('4ce8ff'))
-    r.asm(0,IRINTRO,"lda #%d\n jmp $%04x"%(INTRO*2,CAMBIA))
+    # (los demas bancos traen el mismo menu, sin uso, con el mismo salto)
+    for n in range(6):
+        r.poner(n,r.buscar(n,'4c e8 ff'),bytes([0x4c,IRINTRO&255,IRINTRO>>8]))
+        r.asm(n,IRINTRO,"lda #%d\n jmp $%04x"%(INTRO*2,CAMBIA))
     r.poner(0,0xdb1c,b'INTRO    ',viejo=b'MAIN MENU')
 # ---------------------------------------------------------------- etapa 2
 # RAM libre que usan los parches
@@ -505,6 +507,13 @@ BIT: .byte 1,2,4,8,16,32,64,128
         dano,mata=w(k+23),w(k+44)
         assert r.b[n][k+43-0x8000]==0x4c
         r.asm(n,k+2,"lda $07c0\n beq h1\n jmp $%04x\nh1: jmp $%04x"%(mata,dano),max=20)
+def texto_apolo(r):
+    """A los graficos de la presentacion de Apolo les falta el alfabeto; se copia del de Hercules."""
+    o=CHRS.index(52)*0x2000;d=CHRS.index(53)*0x2000
+    for mitad in(0,0x1000):
+        for t in range(0xe0,0x100):
+            k=mitad+t*16;assert not any(r.chr[d+k:d+k+16])
+            r.chr[d+k:d+k+16]=r.chr[o+k:o+k+16]
 def main():
     vol,sal=sys.argv[1],sys.argv[2];os.makedirs(sal,exist_ok=True);orig=open(vol,'rb').read()
     r=Rom(vol);separar(r)
@@ -513,7 +522,7 @@ def main():
     r=Rom(vol);separar(r);diagonal(r);musica(r)
     d=r.guardar(os.path.join(sal,'Cheetahmen-2-diagonal-musica.nes'))
     open(os.path.join(sal,'Cheetahmen-2-diagonal-musica.bps'),'wb').write(bps(orig,d))
-    r=Rom(vol);separar(r);diagonal(r);musica(r);golpes(r)
-    d=r.guardar(os.path.join(sal,'Cheetahmen-3-golpes.nes'))
-    open(os.path.join(sal,'Cheetahmen-3-golpes.bps'),'wb').write(bps(orig,d))
+    r=Rom(vol);separar(r);diagonal(r);musica(r);golpes(r);texto_apolo(r)
+    d=r.guardar(os.path.join(sal,'Cheetahmen-3-completo.nes'))
+    open(os.path.join(sal,'Cheetahmen-3-completo.bps'),'wb').write(bps(orig,d))
 if __name__=='__main__':main()

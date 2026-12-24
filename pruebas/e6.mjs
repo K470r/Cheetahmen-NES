@@ -9,4 +9,4 @@ export function goLevel(rom,L,skip){ // via intro->menu->1 jugador->saltos
  g.tap('T',100);t=0;while(t++<3000&&g.m[0x5e]!==2)g.run(1);
  for(let k=1;k<=L;k++){g.nes.cpu.REG_PC=TR[k][1];g.nes.cpu.F_INTERRUPT=1;g.run(120);t=0;while(t++<4000&&g.m[0x5e]!==2){g.run(1);if(t%200==0)g.tap('T',4);}}
  g.set('');return g;}
-if(process.argv[2]&&process.argv[2]!=="-"){let i=0;for(let L=0;L<6;L++){const g=goLevel(process.argv[2],L);g.run(40);console.log(L,'modo',g.m[0x5e],'fr',g.fr,'338',g.m[0x338],'n',g.m[0x490]);g.shot(`o/${process.argv[3]}_${L}0.ppm`);for(let k=1;k<4;k++){g.run(150,'R');g.shot(`o/${process.argv[3]}_${L}${k}.ppm`);}}}
+if(process.argv[2]&&process.argv[2]!=="-"&&process.argv[1].endsWith("e6.mjs")){let i=0;for(let L=0;L<6;L++){const g=goLevel(process.argv[2],L);g.run(40);console.log(L,'modo',g.m[0x5e],'fr',g.fr,'338',g.m[0x338],'n',g.m[0x490]);g.shot(`o/${process.argv[3]}_${L}0.ppm`);for(let k=1;k<4;k++){g.run(150,'R');g.shot(`o/${process.argv[3]}_${L}${k}.ppm`);}}}
