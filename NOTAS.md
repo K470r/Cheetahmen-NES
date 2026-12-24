@@ -65,7 +65,7 @@ Direcciones de abajo: banco de la etapa 1 si no se dice otra cosa; en los demás
 - pruebas/mister/: simulación con Verilator del core NES_MiSTer (ea77728): GameLoader, CPU, PPU, APU y MMC1 reales, memoria ideal. La ROM llega a la introducción con RAM en 00, FF y al azar.
 - En la simulación, la etapa 1 se ve igual que en el emulador durante unos 450 cuadros de juego, con enemigos.
 - Arranca en un MiSTer real (24 de diciembre de 2026).
-- Versión 7 confirmada en un MiSTer real (24 de diciembre de 2026): fondo limpio, sin muertes seguidas al reaparecer y sin quedarse en el aire en la caída de la etapa 2. Falta probarla en una NES real con flashcart.
+- Confirmado en un MiSTer real (24 de diciembre de 2026): imagen limpia con la versión 6; con la 7, sin muertes seguidas al reaparecer y sin quedarse en el aire en la caída de la etapa 2. Falta probarla en una NES real con flashcart.
 
 ## Otros errores vistos (sin tocar)
 - Tocar a un enemigo lo mata y quita uno de los cuatro puntos de vida ($0334); al cuarto se pierde una vida. Es igual en el original.
