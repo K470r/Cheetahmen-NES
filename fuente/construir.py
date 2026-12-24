@@ -5,7 +5,7 @@ Escribe tres ROM con su parche BPS desde el volcado:
  1 separado          solo el juego 52, en MMC1, con la jugabilidad original
  2 diagonal-musica   + camina en diagonal, + la musica no se corta al golpear, + B golpea y A salta
  3 completo          + zonas de golpe nuevas, texto de Apolo, Start omite la introduccion,
-                      bordes visibles en la etapa 1"""
+                      etapa 1 sin barreras invisibles, vida en pantalla"""
 import sys,os,hashlib,re
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from asm6502 import assemble
@@ -616,6 +616,23 @@ f1: lda $0664
     r.poner(0,0xf600,bytes(p[:16]+p[:240]))
     t=0xc067+0x1c+2*r.b[0][r.b[0][0xc06d-0x8000]+256*r.b[0][0xc06e-0x8000]-0x8000]
     r.poner(0,t,b'\x00\xf6',viejo=b'\x96\xc9')
+MARCA=0xfe           # losa de sprite vacia y sin uso en las seis etapas
+CORAZON=(".KK.KK..","KYYKYYK.","KYBYYYK.","KYYYYYK.",".KYYYK..","..KYK...","...K....","........")
+def vida(r):
+    """El juego ya pone una marca por cada punto de vida arriba a la izquierda, pero con la losa $F4, que esta
+    vacia (en la etapa 4 es un trozo de caballo). Se le da un dibujo, los colores del jugador, que son iguales
+    en las seis etapas, y un sitio mas metido en la pantalla."""
+    v={'.':0,'K':1,'B':2,'Y':3}
+    a=bytes(sum((v[f[x]]&1)<<7-x for x in range(8)) for f in CORAZON)
+    b=bytes(sum((v[f[x]]>>1)<<7-x for x in range(8)) for f in CORAZON)
+    for L in range(6):
+        o=(L+1)*0x2000+MARCA*16;assert not any(r.chr[o:o+16])
+        r.chr[o:o+16]=a+b
+        d1,d2=r.buscar(L,'a9 f4 c8 91 44 a9 .. c8 91 44',2)
+        for d,pal in((d1,2),(d2,3)):
+            r.poner(L,d+1,bytes([MARCA]),viejo=b'\xf4');r.poner(L,d+6,b'\x00',viejo=bytes([pal]))
+        H=r.b[L][0x4000]|r.b[L][0x4001]<<8
+        r.poner(L,H+0x1d,bytes([24,24]),viejo=b'\x14\x14');r.poner(L,H+0x20,bytes([24,24]),viejo=b'\x14\x14')
 def main():
     vol,sal=sys.argv[1],sys.argv[2];os.makedirs(sal,exist_ok=True);orig=open(vol,'rb').read()
     r=Rom(vol);separar(r)
@@ -624,7 +641,7 @@ def main():
     r=Rom(vol);separar(r);diagonal(r);musica(r)
     d=r.guardar(os.path.join(sal,'Cheetahmen-2-diagonal-musica.nes'))
     open(os.path.join(sal,'Cheetahmen-2-diagonal-musica.bps'),'wb').write(bps(orig,d))
-    r=Rom(vol);separar(r);diagonal(r);musica(r);golpes(r);texto_apolo(r);saltar(r);arena(r)
+    r=Rom(vol);separar(r);diagonal(r);musica(r);golpes(r);texto_apolo(r);saltar(r);arena(r);vida(r)
     d=r.guardar(os.path.join(sal,'Cheetahmen-3-completo.nes'))
     open(os.path.join(sal,'Cheetahmen-3-completo.bps'),'wb').write(bps(orig,d))
 if __name__=='__main__':main()

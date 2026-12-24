@@ -35,6 +35,8 @@ Direcciones de abajo: banco de la etapa 1 si no se dice otra cosa; en los demás
   2. En el tramo de la escalera, $032F queda una fila por debajo de la real cuando $0318 es múltiplo de 16, que es donde se detiene la cámara. Se corrige al buscar la losa ($8FBC, rutina en $F3A0).
   3. La primera pantalla de la tercera parte ($C996) tiene los datos una fila más arriba de como se ve, porque la dibuja el tramo vertical. El mapa $C067 usa ahora una copia corrida una fila ($F600).
   En las otras cinco etapas todas las losas macizas usadas en los mapas se ven macizas.
+- **Vida en pantalla:** el juego ya pone una marca por punto de vida ($0334, y $0337 el jugador 2) en la tabla de sprites, pero usa la losa $F4, que está vacía (en la etapa 4 es un trozo de caballo). Ahora usa la $FE, sin uso en las seis etapas, con un corazón propio y la paleta del jugador, que es igual en todas. Posición en la cabecera de etapa (+$1D y +$20): de 20,20 a 24,24, por el borde de los CRT.
+  Medido en las seis etapas: tantas marcas como vida en todos los cuadros de juego.
 - **Dibujos corridos:** el ataque a la izquierda de la etapa 4 (sprite 16) y la 5 (sprite 13) se dibujaba 16 y 12 píxeles a la derecha.
 
 ## Pruebas
@@ -53,7 +55,8 @@ Direcciones de abajo: banco de la etapa 1 si no se dice otra cosa; en los demás
 - Arranca en un MiSTer real (24 de diciembre de 2026).
 
 ## Otros errores vistos (sin tocar)
-- Tocar a un enemigo lo mata y quita uno de los cuatro puntos de vida ($0334), que no se ven; al cuarto se pierde una vida. Es igual en el original.
+- Tocar a un enemigo lo mata y quita uno de los cuatro puntos de vida ($0334); al cuarto se pierde una vida. Es igual en el original.
+- El marcador de puntos tiene el mismo problema que la vida (losas $F5-$FE vacías). Las vidas restantes no se dibujan durante la partida.
 - El juego no tiene final: al terminar la etapa 6 vuelve al menú.
 
 ## Recorrido completo
