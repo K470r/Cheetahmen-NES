@@ -10,3 +10,4 @@ st_*.json
 salida/
 __pycache__/
 node_modules/
+*.zip

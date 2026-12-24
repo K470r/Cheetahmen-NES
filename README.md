@@ -1,62 +1,130 @@
 # Cheetahmen-NES
 
-Arreglos para *The Cheetahmen* (The Action Gamemaster), el juego 52 de *Action 52* para NES. Un solo parche saca el juego del cartucho a su propia ROM y lo corrige.
+*The Cheetahmen* es el juego 52 de *Action 52*, un cartucho de NES con 52 juegos. Salió con muchos errores. Este proyecto lo saca del cartucho, lo pone en su propia ROM y lo repara, para jugarlo en la misma consola: una NES con flashcart, MiSTer o un emulador.
 
-**Aquí no hay ninguna ROM.** Hace falta tu propio volcado de *Action 52*.
+**Aquí no hay ninguna ROM ni se dan enlaces a una.** Necesitas tu propio volcado de *Action 52*. El parche toma de él los datos del juego.
 
-## Qué cambia
+- [Qué se arregló](#qué-se-arregló)
+- [Qué necesitas](#qué-necesitas)
+- [Crear la ROM con el parche ya hecho](#crear-la-rom-con-el-parche-ya-hecho) (lo más fácil)
+- [Generar el parche desde el código](#generar-el-parche-desde-el-código)
+- [Problemas comunes](#problemas-comunes)
 
-- **ROM propia:** arranca directo en la introducción. En el menú, "MAIN MENU" pasa a ser "INTRO" y vuelve al principio de este juego.
-- **Botones:** B golpea o dispara y A salta (al revés que el original).
-- **Start** omite la introducción y el texto que presenta a cada Cheetahman.
-- **Vida, vidas y puntaje en pantalla:** arriba a la izquierda. El original solo enseñaba las vidas y el puntaje en la tarjeta de nivel, y la vida nunca.
-- **Etapa 1:** Aries ya no queda atrapado en el muro junto a la escalera.
-- **Etapa 2:** al caer se ve el fondo completo, sin la franja de dibujos rotos.
-- **Reaparecer:** morir en la escalera de la etapa 1 ya no hace perder todas las vidas seguidas.
-- **Caída de la etapa 2:** Aries ya no se queda andando en el aire bajo las rocas.
-- **Fondo estable:** el desplazamiento ya no cambia a media imagen.
-- **Barreras invisibles:** en la etapa 1 ya se camina por toda la arena dibujada, hasta el muro y hasta el horizonte.
-- **Diagonal:** el control atiende dos direcciones a la vez.
-- **Música:** ya no se calla al golpear o al recibir un golpe. El original tocaba la voz del golpe con la CPU, con la música apagada entre 13 y 40 cuadros. Ahora la voz va por el canal DMC, al mismo volumen que antes.
-- **Zonas de golpe:** salen de medir cada dibujo. El golpe llega hasta la punta del arma o el puño, y el cuerpo cubre al personaje.
-- **Tras recibir un golpe** hay un momento sin daño, para que un jefe no quite toda la vida de una vez.
-- **Dibujos corridos:** Hércules (etapa 4) y Apolo (etapa 5) ya no saltan de lado al atacar a la izquierda.
-- **Texto de Apolo:** su presentación salía sin letras y ahora se lee.
+## Qué se arregló
 
-## Aplicar el parche
+Errores del juego original:
 
-Volcado de entrada, con cabecera, 2 097 168 bytes:
+- **Diagonal:** los personajes no caminaban en diagonal. El juego solo atendía una dirección a la vez.
+- **Música:** se callaba cada vez que golpeabas o te golpeaban. Ahora suenan la música y el golpe al tiempo.
+- **Zonas de golpe:** no coincidían con los dibujos. Ahora el golpe llega hasta la punta del arma o del puño, y el cuerpo cubre al personaje.
+- **Vida:** el juego ya ponía una marca por cada punto de vida, pero con un dibujo vacío. Ahora se ven cuatro corazones.
+- **Vidas y puntaje:** solo salían en la tarjeta antes de cada nivel. Ahora se ven mientras juegas.
+- **Barreras invisibles (etapa 1):** ya se camina por toda la arena dibujada, y Aries no se queda atrapado en el muro junto a la escalera.
+- **Caída de la etapa 2:** el fondo se ve completo, y Aries ya no se queda caminando en el aire al pasar bajo una roca.
+- **Fondo:** ya no salta a media imagen.
+- **Ataques a la izquierda:** Hércules (etapa 4) y Apolo (etapa 5) ya no se corren de lado al atacar.
+- **Presentación de Apolo:** su texto salía sin letras y ahora se lee.
 
-| | SHA-1 |
-|---|---|
-| `action52.nes` | `0b5da363f74c7d3753fcd4891e9041a892287842` |
-| sin los 16 bytes de cabecera | `1ab28d69739bdd50da544554c7da43dde5939777` |
-| ROM resultante | ver `parche/SHA1.txt` |
+Cambios para jugar mejor:
 
-Con Python 3, sin instalar nada más:
+- **ROM propia:** arranca directo en la introducción de The Cheetahmen. En el menú, "MAIN MENU" pasa a ser "INTRO".
+- **Botones:** B golpea o dispara y A salta, al revés que el original. La etapa 1 no tiene salto, tampoco en el original.
+- **Start** omite la introducción y el texto que presenta a cada personaje.
+- **Después de un golpe** hay un momento sin daño.
+
+Lo que sigue como en el original: tocar a un enemigo lo elimina y te quita un corazón, cada enemigo da 100 puntos (400 en la etapa 4) y, al terminar la etapa 6, el juego vuelve al menú sin un final.
+
+## Qué necesitas
+
+1. **Tu volcado de Action 52** para NES. Las instrucciones lo llaman `action52.nes`.
+2. **Este repositorio:** botón verde **Code**, luego **Download ZIP**, y descomprime la carpeta.
+3. **Python 3** para Windows, desde [python.org](https://www.python.org/downloads/). No hay que instalar nada más. También puedes usar un programa de parches, sin Python (opción B).
+
+### Comprobar tu volcado
+
+Pon `action52.nes` en la carpeta del repositorio, junto a este README. Abre la carpeta en el Explorador, escribe `cmd` en la barra de la dirección y pulsa Enter. En esa ventana:
+
+```
+certutil -hashfile action52.nes SHA1
+```
+
+| Volcado | Tamaño | SHA-1 |
+|---|---|---|
+| con cabecera NES 2.0 | 2 097 168 bytes | `0b5da363f74c7d3753fcd4891e9041a892287842` |
+| sin los 16 bytes de cabecera | 2 097 152 bytes | `1ab28d69739bdd50da544554c7da43dde5939777` |
+
+Si te sale otro valor, puede que solo cambie la cabecera. La opción A sirve también en ese caso, porque mira únicamente los datos del juego y te avisa si no son los correctos.
+
+## Crear la ROM con el parche ya hecho
+
+El parche es **`parche/Cheetahmen-NES.bps`**.
+
+### Opción A: con Python
+
+En la misma ventana:
+
+```
+py fuente\parche.py action52.nes parche\Cheetahmen-NES.bps Cheetahmen.nes
+```
+
+Al terminar dice `Listo` y muestra el SHA-1 de la ROM. Tiene que ser el que está en [`parche/SHA1.txt`](parche/SHA1.txt).
+
+En Linux o macOS:
 
 ```
 python3 fuente/parche.py action52.nes parche/Cheetahmen-NES.bps Cheetahmen.nes
 ```
 
-También sirve cualquier programa que aplique BPS, como Floating IPS.
+### Opción B: con un programa de parches
 
-## Generarla desde el código
+Sirve cualquiera que aplique BPS, como [Floating IPS](https://github.com/Alcaro/Flips) o [Rom Patcher JS](https://github.com/marcrobledo/RomPatcher.js), que funciona en el navegador. Elige `action52.nes` como ROM original y `parche/Cheetahmen-NES.bps` como parche, y guarda el resultado como `Cheetahmen.nes`.
+
+Estos programas exigen el volcado con la cabecera exacta de la primera fila de la tabla. Si lo rechazan, usa la opción A.
+
+### Jugar
+
+Copia `Cheetahmen.nes` a tu flashcart, a la carpeta `games/NES` de MiSTer o ábrelo en tu emulador.
+
+No le cambies el nombre al `.bps` para ponerle `.nes`: el parche no es el juego.
+
+## Generar el parche desde el código
+
+Esto crea la ROM y el parche otra vez a partir de tu volcado y del código de `fuente/`:
 
 ```
-python3 fuente/construir.py action52.nes salida
+py fuente\construir.py action52.nes salida
 ```
 
-Escribe tres ROM con sus parches: solo separada, con diagonal y música, y completa.
+En Linux o macOS: `python3 fuente/construir.py action52.nes salida`
 
-## Formato
+En la carpeta `salida` quedan tres versiones, cada una con su ROM y su parche:
 
-NES 2.0, mapper 1 (MMC1, SLROM), 256 KB PRG + 128 KB CHR, sin RAM extra ni batería. Es una placa real y la leen los flashcarts, MiSTer y los emuladores.
+| Archivos | Contenido |
+|---|---|
+| `Cheetahmen-1-separado` `.nes` y `.bps` | solo el juego en su propia ROM, con la jugabilidad original |
+| `Cheetahmen-2-diagonal-musica` `.nes` y `.bps` | lo anterior, con la diagonal, la música y los botones cambiados |
+| `Cheetahmen-3-completo` `.nes` y `.bps` | todos los arreglos |
 
-## Carpetas
+`Cheetahmen-3-completo.bps` es idéntico a `parche/Cheetahmen-NES.bps`. Para comprobarlo en Windows:
+
+```
+fc /b salida\Cheetahmen-3-completo.bps parche\Cheetahmen-NES.bps
+```
+
+Comparte solo el parche `.bps`, nunca los `.nes`.
+
+## Problemas comunes
+
+- **"Este volcado no sirve":** el archivo no tiene los mismos datos que el volcado de la tabla. Puede ser otra versión del cartucho o un volcado dañado.
+- **`py` no se reconoce:** falta instalar Python, o hay que cerrar y volver a abrir la ventana después de instalarlo.
+- **"No such file or directory":** la ventana no está en la carpeta del repositorio, o Windows esconde la extensión y el archivo se llama `action52.nes.nes`.
+- **MiSTer avisa "NES header not found":** el archivo que cargaste no es la ROM. Casi siempre es el `.bps` con otro nombre.
+
+## Datos técnicos
+
+NES 2.0, mapper 1 (MMC1, SLROM), 256 KB PRG + 128 KB CHR, sin RAM extra ni batería. Probado en emulador y en un MiSTer real. Falta probarlo en una NES real.
 
 - `fuente/`: el código de los arreglos y un ensamblador 6502 pequeño.
-- `parche/`: el parche BPS. Copia del volcado lo que ya existe en él. Lleva dentro el código nuevo.
-  **Ojo antes de hacer público el repositorio:** también lleva unos 2 100 bytes de las tres voces de golpe, recodificadas a DMC desde el sonido original. Los programas de `fuente/` no las llevan: las sacan de tu volcado.
-- `pruebas/`: herramientas de medición con jsnes 3.1.0.
-- `NOTAS.md`: notas técnicas.
+- `parche/`: el parche BPS y el SHA-1 de la ROM que produce. El parche lleva el código nuevo y unos 1 700 bytes de las voces de golpe, convertidas desde el sonido original a otro formato. Todo lo demás lo copia de tu volcado.
+- `pruebas/`: herramientas de medición con jsnes 3.1.0 y una simulación del core de MiSTer.
+- [`NOTAS.md`](NOTAS.md): cómo funciona el juego por dentro y cada arreglo en detalle.

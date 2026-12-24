@@ -10,17 +10,15 @@ Escribe tres ROM con su parche BPS desde el volcado:
 import sys,os,hashlib,re
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from asm6502 import assemble
-from parche import bps
-SHA='0b5da363f74c7d3753fcd4891e9041a892287842'
+from parche import bps,volcado
 # banco nuevo de 32 KB -> pagina original de 16 KB (par)
 BANCOS=[16,18,20,22,24,26,28]
 INTRO=6
 # banco CHR nuevo de 8 KB -> original
 CHRS=[0,46,47,48,49,50,51,52,53,54,55,56,59]
 class Rom:
-    def __init__(s,volcado):
-        d=open(volcado,'rb').read()
-        if hashlib.sha1(d).hexdigest()!=SHA:raise SystemExit('El volcado no es el esperado (sha1 distinto).')
+    def __init__(s,archivo):
+        d=volcado(archivo)
         p=d[16:16+0x180000];c=d[16+0x180000:]
         s.b=[bytearray(p[o*0x4000:(o+2)*0x4000]) for o in BANCOS]+[bytearray(b'\xff'*0x8000)]
         s.chr=bytearray(b''.join(c[k*0x2000:(k+1)*0x2000] for k in CHRS)).ljust(0x20000,b'\xff')
@@ -913,7 +911,8 @@ def reaparecer(r):
         assert re.search(rb'\x8d\x73\x03',bytes(r.b[L][a-0x8000-60:a-0x8000]))
         r.poner(L,a,b'\x8d\x13\x03',viejo=b'\x8d\x73\x03')
 def main():
-    vol,sal=sys.argv[1],sys.argv[2];os.makedirs(sal,exist_ok=True);orig=open(vol,'rb').read()
+    if len(sys.argv)!=3:raise SystemExit('Uso: python construir.py action52.nes carpeta_salida')
+    vol,sal=sys.argv[1:];orig=volcado(vol);os.makedirs(sal,exist_ok=True)
     r=Rom(vol);separar(r)
     d=r.guardar(os.path.join(sal,'Cheetahmen-1-separado.nes'))
     open(os.path.join(sal,'Cheetahmen-1-separado.bps'),'wb').write(bps(orig,d))

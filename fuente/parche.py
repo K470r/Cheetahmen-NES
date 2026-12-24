@@ -1,7 +1,15 @@
 #!/usr/bin/env python3
 """Parches BPS. Uso: python3 parche.py action52.nes Cheetahmen.bps Cheetahmen.nes
 El parche copia del volcado todo lo que ya existe en el; solo lleva los bytes nuevos."""
-import sys,zlib
+import sys,zlib,hashlib
+CUERPO='1ab28d69739bdd50da544554c7da43dde5939777'   # sha1 del volcado sin los 16 bytes de cabecera
+CABECERA=bytes.fromhex('4e45531a604040e80000000000000001')
+def volcado(f):
+    """Lee el volcado de Action 52 y comprueba que es el correcto. Da igual la cabecera que traiga, o que no traiga."""
+    d=open(f,'rb').read();c=d[16:] if d[:4]==b'NES\x1a' else d;h=hashlib.sha1(c).hexdigest()
+    if h!=CUERPO:
+        raise SystemExit('Este volcado no sirve.\n  archivo:  %s (%d bytes)\n  sha1 sin cabecera:  %s\n  se necesita:        %s'%(f,len(d),h,CUERPO))
+    return CABECERA+c
 def _num(out,n):
     while True:
         x=n&0x7f;n>>=7
@@ -64,4 +72,6 @@ def aplicar(a,p,nuevos=None):
     if zlib.crc32(o)!=int.from_bytes(p[-8:-4],'little'):raise SystemExit('Resultado incorrecto.')
     return bytes(o)
 if __name__=='__main__':
-    a,p,s=sys.argv[1:4];r=aplicar(open(a,'rb').read(),open(p,'rb').read());open(s,'wb').write(r);print('Listo:',s,len(r),'bytes')
+    if len(sys.argv)!=4:raise SystemExit('Uso: python parche.py action52.nes Cheetahmen-NES.bps Cheetahmen.nes')
+    a,p,s=sys.argv[1:];r=aplicar(volcado(a),open(p,'rb').read());open(s,'wb').write(r)
+    print('Listo: %s, %d bytes, sha1 %s'%(s,len(r),hashlib.sha1(r).hexdigest()))
