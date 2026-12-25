@@ -62,6 +62,13 @@ Direcciones de abajo: banco de la etapa 1 si no se dice otra cosa; en los demás
 - Cada escena dura 480 cuadros. A, B o Start la pasan; la última solo termina con Start.
 - Probado: ocho escenas iguales al guion punto por punto; el jefe vencido jugando (4 veces) lleva al final y Start al menú; 40 000 cuadros en THE END sin colgarse; las ocho escenas se ven bien en la simulación del core de MiSTer.
 
+## Parche y página
+- El .bps no lleva las voces de golpe: su sitio va en ceros y `con_voces` (parche.py) las convierte desde el volcado. Con ceros, el canal DMC se queda en su nivel más bajo y no suena nada; tarda lo mismo, así que el juego corre igual cuadro por cuadro.
+- Medido con los mismos botones en las seis etapas (6 000 cuadros cada una): memoria y registros de música idénticos con voces y sin ellas (`pruebas/muda.mjs`).
+- `aplicar.html` repite en JavaScript lo de parche.py y voz.py, sin red (su propia regla de seguridad la bloquea). Al final compara el SHA-1 y no entrega nada si no coincide.
+- La conversión usa tanh, que puede variar en la última cifra de un navegador a otro; por eso se redondea a 20 bits antes de seguir. Probado cambiando esa cifra a propósito: sale la misma ROM.
+- `pruebas/pagina.mjs` abre la página desde el disco con jsdom y le da volcados buenos y malos.
+
 ## Pruebas
 - pruebas/: copiar mapper1.js y mapper228.js a jsnes 3.1.0 y registrarlos; hace falta una llamada a TRACE por instrucción en cpu.js.
 - El espejo horizontal de jsnes guarda la página 1 en $2800. Para probar cambios de espejo hay que llevar $2800 y $2C00 a $2400 en setMirroring, como en la consola.

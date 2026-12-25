@@ -6,7 +6,7 @@
 
 - [Qué se arregló](#qué-se-arregló)
 - [Qué necesitas](#qué-necesitas)
-- [Crear la ROM con el parche ya hecho](#crear-la-rom-con-el-parche-ya-hecho) (lo más fácil)
+- [Crear la ROM](#crear-la-rom)
 - [Generar el parche desde el código](#generar-el-parche-desde-el-código)
 - [Problemas comunes](#problemas-comunes)
 
@@ -47,36 +47,28 @@ En [`NOTAS.md`](NOTAS.md#fallos-conocidos-revisados) está la lista de los fallo
 
 1. **Tu volcado de Action 52** para NES. Las instrucciones lo llaman `action52.nes`.
 2. **Este repositorio:** botón verde **Code**, luego **Download ZIP**, y descomprime la carpeta.
-3. **Python 3** para Windows, desde [python.org](https://www.python.org/downloads/). No hay que instalar nada más. También puedes usar un programa de parches, sin Python (opción B).
 
-### Comprobar tu volcado
+## Crear la ROM
 
-Pon `action52.nes` en la carpeta del repositorio, junto a este README. Abre la carpeta en el Explorador, escribe `cmd` en la barra de la dirección y pulsa Enter. En esa ventana:
+### Opción A: con la página (la más fácil)
 
-```
-certutil -hashfile action52.nes SHA1
-```
+1. Abre **`aplicar.html`** con doble clic. Se abre en tu navegador.
+2. Arrastra ahí tu volcado de Action 52, o haz clic para elegirlo.
+3. Pulsa **Descargar Cheetahmen.nes**.
 
-| Volcado | Tamaño | SHA-1 |
-|---|---|---|
-| con cabecera NES 2.0 | 2 097 168 bytes | `0b5da363f74c7d3753fcd4891e9041a892287842` |
-| sin los 16 bytes de cabecera | 2 097 152 bytes | `1ab28d69739bdd50da544554c7da43dde5939777` |
+No hay que instalar nada. Funciona sin internet y tu volcado no sale de tu computador. Si el archivo no sirve, la página te dice por qué.
 
-Si te sale otro valor, puede que solo cambie la cabecera. La opción A sirve también en ese caso, porque mira únicamente los datos del juego y te avisa si no son los correctos.
+### Opción B: con Python
 
-## Crear la ROM con el parche ya hecho
+Necesitas Python 3, desde [python.org](https://www.python.org/downloads/), y nada más. La ROM es idéntica a la de la opción A.
 
-El parche es **`parche/Cheetahmen-NES.bps`**.
-
-### Opción A: con Python
-
-En la misma ventana:
+Pon `action52.nes` en la carpeta del repositorio, junto a este README. En Windows, abre la carpeta en el Explorador, escribe `cmd` en la barra de la dirección y pulsa Enter. En esa ventana:
 
 ```
 py fuente\parche.py action52.nes parche\Cheetahmen-NES.bps Cheetahmen.nes
 ```
 
-Al terminar dice `Listo` y muestra el SHA-1 de la ROM. Tiene que ser el que está en [`parche/SHA1.txt`](parche/SHA1.txt).
+Al terminar dice `Listo` y muestra el SHA-1 de la ROM. Tiene que ser el primero de [`parche/SHA1.txt`](parche/SHA1.txt).
 
 En Linux o macOS:
 
@@ -84,11 +76,22 @@ En Linux o macOS:
 python3 fuente/parche.py action52.nes parche/Cheetahmen-NES.bps Cheetahmen.nes
 ```
 
-### Opción B: con un programa de parches
+### Opción C: con un programa de parches
 
-Sirve cualquiera que aplique BPS, como [Floating IPS](https://github.com/Alcaro/Flips) o [Rom Patcher JS](https://github.com/marcrobledo/RomPatcher.js), que funciona en el navegador. Elige `action52.nes` como ROM original y `parche/Cheetahmen-NES.bps` como parche, y guarda el resultado como `Cheetahmen.nes`.
+**Así los golpes no tienen voz.** Las voces son del juego original y no van en el parche: las opciones A y B las sacan de tu volcado, y estos programas no saben hacerlo. Todo lo demás es igual, también la música.
 
-Estos programas exigen el volcado con la cabecera exacta de la primera fila de la tabla. Si lo rechazan, usa la opción A.
+Sirve cualquiera que aplique BPS, como [Floating IPS](https://github.com/Alcaro/Flips) o [Rom Patcher JS](https://github.com/marcrobledo/RomPatcher.js). Elige `action52.nes` como ROM original y `parche/Cheetahmen-NES.bps` como parche, y guarda el resultado como `Cheetahmen.nes`. Su SHA-1 es el segundo de `parche/SHA1.txt`.
+
+Estos programas exigen el volcado con la cabecera exacta de la primera fila de la tabla de abajo. Si lo rechazan, usa la opción A.
+
+### Qué volcado sirve
+
+| Volcado | Tamaño | SHA-1 |
+|---|---|---|
+| con cabecera NES 2.0 | 2 097 168 bytes | `0b5da363f74c7d3753fcd4891e9041a892287842` |
+| sin los 16 bytes de cabecera | 2 097 152 bytes | `1ab28d69739bdd50da544554c7da43dde5939777` |
+
+Las opciones A y B aceptan también otras cabeceras, porque miran únicamente los datos del juego. En Windows, el SHA-1 de un archivo se ve con `certutil -hashfile action52.nes SHA1`.
 
 ### Jugar
 
@@ -114,17 +117,24 @@ En la carpeta `salida` quedan tres versiones, cada una con su ROM y su parche:
 | `Cheetahmen-2-diagonal-musica` `.nes` y `.bps` | lo anterior, con la diagonal, la música y los botones cambiados |
 | `Cheetahmen-3-completo` `.nes` y `.bps` | todos los arreglos |
 
-`Cheetahmen-3-completo.bps` es idéntico a `parche/Cheetahmen-NES.bps`. Para comprobarlo en Windows:
+Los `.nes` llevan las voces de golpe; los `.bps`, no (ver la opción C). `Cheetahmen-3-completo.bps` es idéntico a `parche/Cheetahmen-NES.bps`. Para comprobarlo en Windows:
 
 ```
 fc /b salida\Cheetahmen-3-completo.bps parche\Cheetahmen-NES.bps
 ```
 
-Comparte solo el parche `.bps`, nunca los `.nes`.
+`aplicar.html` lleva dentro ese parche. Si lo cambias, se arma otra vez con:
+
+```
+py fuente\pagina.py parche\Cheetahmen-NES.bps parche\SHA1.txt aplicar.html
+```
+
+Comparte solo el parche `.bps` o la página, nunca los `.nes`.
 
 ## Problemas comunes
 
-- **"Este volcado no sirve":** el archivo no tiene los mismos datos que el volcado de la tabla. Puede ser otra versión del cartucho o un volcado dañado.
+- **La página o Python dicen que el archivo no sirve:** no tiene los mismos datos que el volcado de la tabla. Puede ser otra versión del cartucho o un volcado dañado.
+- **Los golpes suenan sin voz:** la ROM se hizo con un programa de parches. Hazla con `aplicar.html`.
 - **`py` no se reconoce:** falta instalar Python, o hay que cerrar y volver a abrir la ventana después de instalarlo.
 - **"No such file or directory":** la ventana no está en la carpeta del repositorio, o Windows esconde la extensión y el archivo se llama `action52.nes.nes`.
 - **MiSTer avisa "NES header not found":** el archivo que cargaste no es la ROM. Casi siempre es el `.bps` con otro nombre.
@@ -133,7 +143,8 @@ Comparte solo el parche `.bps`, nunca los `.nes`.
 
 NES 2.0, mapper 1 (MMC1, SLROM), 256 KB PRG + 128 KB CHR, sin RAM extra ni batería. Probado en emulador y en un MiSTer real. Falta probarlo en una NES real.
 
+- `aplicar.html`: la página que crea la ROM. Se arma con `fuente/pagina.py`.
 - `fuente/`: el código de los arreglos y un ensamblador 6502 pequeño.
-- `parche/`: el parche BPS y el SHA-1 de la ROM que produce. El parche lleva el código nuevo, los dibujos nuevos del final y unos 1 700 bytes de las voces de golpe, convertidas desde el sonido original a otro formato. Todo lo demás lo copia de tu volcado.
+- `parche/`: el parche BPS y el SHA-1 de la ROM que produce. El parche lleva el código nuevo, los dibujos nuevos del final y el dibujo del corazón. Todo lo demás lo copia de tu volcado, y las voces de golpe se convierten desde él.
 - `pruebas/`: herramientas de medición con jsnes 3.1.0 y una simulación del core de MiSTer.
 - [`NOTAS.md`](NOTAS.md): cómo funciona el juego por dentro y cada arreglo en detalle.

@@ -10,7 +10,7 @@ Escribe tres ROM con su parche BPS desde el volcado:
 import sys,os,hashlib,re
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from asm6502 import assemble
-from parche import bps,volcado
+from parche import bps,volcado,aplicar,con_voces,sin_voces,VOZ
 from final import final
 # banco nuevo de 32 KB -> pagina original de 16 KB (par)
 BANCOS=[16,18,20,22,24,26,28]
@@ -136,7 +136,6 @@ d_ptr=$3e
 """
 CONTADOR=[0x6e9,0x6ea,0x6ea,0x6eb,0x6eb,0x6ea]   # aviso de voz de cada banco
 DIAG=0xfeba
-VOZ=[0xf000]*5+[0xfb80]
 def diagonal(r):
     """El original se queda con la primera direccion que coincide; aqui se atienden todas
     (sin opuestas a la vez) y la animacion avanza una sola vez por paso."""
@@ -1004,17 +1003,20 @@ def colores(r):
     parpadeaba en amarillo, azul y blanco unos tres segundos. Ahora vuelve a 0 desde cualquier valor mayor."""
     for L,t in((2,0x46),(3,0x0c),(4,0x0c)):
         a=r.buscar(L,'c9 %02x d0 05 a9 00 8d e9 06'%t);r.poner(L,a+2,b'\x90',viejo=b'\xd0')
+def guarda_parche(orig,d,f):
+    """el .bps deja mudas las voces de golpe; parche.py y aplicar.html las sacan del volcado"""
+    p=bps(orig,sin_voces(orig,d));assert con_voces(orig,aplicar(orig,p))==d;open(f,'wb').write(p)
 def main():
     if len(sys.argv)!=3:raise SystemExit('Uso: python construir.py action52.nes carpeta_salida')
     vol,sal=sys.argv[1:];orig=volcado(vol);os.makedirs(sal,exist_ok=True)
     r=Rom(vol);separar(r)
     d=r.guardar(os.path.join(sal,'Cheetahmen-1-separado.nes'))
-    open(os.path.join(sal,'Cheetahmen-1-separado.bps'),'wb').write(bps(orig,d))
+    guarda_parche(orig,d,os.path.join(sal,'Cheetahmen-1-separado.bps'))
     r=Rom(vol);separar(r);diagonal(r);musica(r)
     d=r.guardar(os.path.join(sal,'Cheetahmen-2-diagonal-musica.nes'))
-    open(os.path.join(sal,'Cheetahmen-2-diagonal-musica.bps'),'wb').write(bps(orig,d))
+    guarda_parche(orig,d,os.path.join(sal,'Cheetahmen-2-diagonal-musica.bps'))
     r=Rom(vol);separar(r);diagonal(r);musica(r);golpes(r);texto_apolo(r);saltar(r);arena(r);vida(r);marcador(r);cuadro(r);bajada(r);encender(r);reaparecer(r);rematar(r)
     salto_en_el_aire(r);numero_de_nivel(r);colores(r);final(r)
     d=r.guardar(os.path.join(sal,'Cheetahmen-3-completo.nes'))
-    open(os.path.join(sal,'Cheetahmen-3-completo.bps'),'wb').write(bps(orig,d))
+    guarda_parche(orig,d,os.path.join(sal,'Cheetahmen-3-completo.bps'))
 if __name__=='__main__':main()

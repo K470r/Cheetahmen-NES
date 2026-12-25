@@ -1,1 +1,2 @@
 374248ed511870d8e6ee2f46564de1fb3d2e1f7e  Cheetahmen.nes
+3c5c125bb678fa7802755fd526e9ffc07e8c1a36  Cheetahmen.nes hecha con un programa de parches (golpes sin voz)
