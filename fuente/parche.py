@@ -40,6 +40,7 @@ def bps(a,b,K=8,CORTO=4):
     for i in range(len(a)-K,-1,-1):ia[a[i:i+K]]=i
     ic={}
     for i in range(len(a)-CORTO,-1,-1):ic[a[i:i+CORTO]]=i
+    iz={a[i:i+16]:i for i in range(len(a)-16,15,-16)}       # losas: si una esta en el volcado se copia hasta el final
     ib={};pos=0;ini=0;sa=0;sb=0;hechos=0
     def largo(s,q,p):
         n=0;m=len(b)-p;t=len(s)
@@ -60,6 +61,9 @@ def bps(a,b,K=8,CORTO=4):
             if n>mejor[0]+K//2:mejor=(n,3,ib[k])
         if not mejor[0] and b[pos:pos+CORTO] in ic:
             q=ic[b[pos:pos+CORTO]];n=largo(a,q,pos);mejor=(n,2,q) if n>=CORTO else mejor
+        if not mejor[0]:
+            z=(pos-16)%16;q=iz.get(b[pos-z:pos-z+16])
+            if q is not None and z:mejor=(largo(a,q+z,pos),2,q+z)
         if not mejor[0]:pos+=1;continue
         n,t,q=mejor;s=a if t==2 else b
         while pos>ini and q>0 and s[q-1]==b[pos-1]:pos-=1;q-=1;n+=1
