@@ -910,6 +910,17 @@ def reaparecer(r):
         a=r.buscar(L,'a9 00 8d 17 03 8d 18 03 8d 73 03 8d')+8
         assert re.search(rb'\x8d\x73\x03',bytes(r.b[L][a-0x8000-60:a-0x8000]))
         r.poner(L,a,b'\x8d\x13\x03',viejo=b'\x8d\x73\x03')
+def rematar(r):
+    """Rematar a un jefe tocandolo: el juego comparaba la vida del jefe con 0 sin quitarle la marca de jefe (bit 7), que si
+    quita cuando el golpe es del arma. El jefe desaparecia como un enemigo cualquiera y la etapa no terminaba nunca."""
+    for L in range(6):
+        if L in(2,4):
+            a=r.buscar(L,'b9 c4 06 38 e9 01 48 d0 0c a0 3b b1 26 29 80 f0 04 68 4c .. .. 68 99 c4 06')
+            v=bytes(r.b[L][a-0x8000:a-0x8000+25]);n=bytes.fromhex('c901d00ba03bb1262980f00b4c')+v[19:21]+bytes.fromhex('b9c406e90199c406eaea')
+        else:
+            a=r.buscar(L,'b9 c4 06 38 e9 01 48 d0 04 68 4c .. .. 68 99 c4 06')
+            v=bytes(r.b[L][a-0x8000:a-0x8000+17]);n=bytes.fromhex('c901d0034c')+v[11:13]+bytes.fromhex('b9c406e90199c406eaea')
+        assert len(n)==len(v);r.poner(L,a,n,viejo=v)
 def main():
     if len(sys.argv)!=3:raise SystemExit('Uso: python construir.py action52.nes carpeta_salida')
     vol,sal=sys.argv[1:];orig=volcado(vol);os.makedirs(sal,exist_ok=True)
@@ -919,7 +930,7 @@ def main():
     r=Rom(vol);separar(r);diagonal(r);musica(r)
     d=r.guardar(os.path.join(sal,'Cheetahmen-2-diagonal-musica.nes'))
     open(os.path.join(sal,'Cheetahmen-2-diagonal-musica.bps'),'wb').write(bps(orig,d))
-    r=Rom(vol);separar(r);diagonal(r);musica(r);golpes(r);texto_apolo(r);saltar(r);arena(r);vida(r);marcador(r);cuadro(r);bajada(r);encender(r);reaparecer(r)
+    r=Rom(vol);separar(r);diagonal(r);musica(r);golpes(r);texto_apolo(r);saltar(r);arena(r);vida(r);marcador(r);cuadro(r);bajada(r);encender(r);reaparecer(r);rematar(r)
     d=r.guardar(os.path.join(sal,'Cheetahmen-3-completo.nes'))
     open(os.path.join(sal,'Cheetahmen-3-completo.bps'),'wb').write(bps(orig,d))
 if __name__=='__main__':main()
