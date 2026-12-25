@@ -1,7 +1,12 @@
 #!/usr/bin/env python3
 """Parches BPS. Uso: python3 parche.py action52.nes Cheetahmen.bps Cheetahmen.nes
-El parche copia del volcado todo lo que ya existe en el; solo lleva los bytes nuevos."""
-import sys,zlib,hashlib
+El parche copia del volcado todo lo que ya existe en el; solo lleva los bytes nuevos.
+Las voces de golpe no van en el parche: su sitio queda en ceros (silencio), y aqui se convierten desde el volcado."""
+import sys,os,zlib,hashlib
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+from voz import voz_dmc
+VOZ=[0xf000]*5+[0xfb80]           # donde va la voz convertida en los bancos 0 a 5
+PAGINAS=[16,18,20,22,24,26]       # paginas de 16 KB del volcado con esos bancos
 CUERPO='1ab28d69739bdd50da544554c7da43dde5939777'   # sha1 del volcado sin los 16 bytes de cabecera
 CABECERA=bytes.fromhex('4e45531a604040e80000000000000001')
 def volcado(f):
@@ -10,6 +15,20 @@ def volcado(f):
     if h!=CUERPO:
         raise SystemExit('Este volcado no sirve.\n  archivo:  %s (%d bytes)\n  sha1 sin cabecera:  %s\n  se necesita:        %s'%(f,len(d),h,CUERPO))
     return CABECERA+c
+def voces(a):
+    """(posicion en la ROM, bytes) de la voz de cada banco, convertida desde el volcado"""
+    return [(16+n*0x8000+VOZ[n]-0x8000,voz_dmc(a[16+q*0x4000:16+(q+2)*0x4000],n)) for n,q in enumerate(PAGINAS)]
+def con_voces(a,r):
+    """pone las voces donde el parche dejo ceros; una ROM sin ese sitio queda igual"""
+    r=bytearray(r)
+    for o,d in voces(a):
+        if not any(r[o:o+len(d)]):r[o:o+len(d)]=d
+    return bytes(r)
+def sin_voces(a,r):
+    r=bytearray(r)
+    for o,d in voces(a):
+        if r[o:o+len(d)]==d:r[o:o+len(d)]=bytes(len(d))
+    return bytes(r)
 def _num(out,n):
     while True:
         x=n&0x7f;n>>=7
@@ -19,6 +38,8 @@ def bps(a,b,K=8,CORTO=4):
     out=bytearray(b'BPS1');_num(out,len(a));_num(out,len(b));_num(out,0)
     ia={}
     for i in range(len(a)-K,-1,-1):ia[a[i:i+K]]=i
+    ic={}
+    for i in range(len(a)-CORTO,-1,-1):ic[a[i:i+CORTO]]=i
     ib={};pos=0;ini=0;sa=0;sb=0;hechos=0
     def largo(s,q,p):
         n=0;m=len(b)-p;t=len(s)
@@ -37,8 +58,12 @@ def bps(a,b,K=8,CORTO=4):
         if k in ib:
             n=largo(b,ib[k],pos)
             if n>mejor[0]+K//2:mejor=(n,3,ib[k])
+        if not mejor[0] and b[pos:pos+CORTO] in ic:
+            q=ic[b[pos:pos+CORTO]];n=largo(a,q,pos);mejor=(n,2,q) if n>=CORTO else mejor
         if not mejor[0]:pos+=1;continue
-        lit();n,t,q=mejor;_num(out,(n-1)<<2|t);d=q-(sa if t==2 else sb);_num(out,abs(d)<<1|(d<0))
+        n,t,q=mejor;s=a if t==2 else b
+        while pos>ini and q>0 and s[q-1]==b[pos-1]:pos-=1;q-=1;n+=1
+        lit();_num(out,(n-1)<<2|t);d=q-(sa if t==2 else sb);_num(out,abs(d)<<1|(d<0))
         if t==2:sa=q+n
         else:sb=q+n
         pos+=n;ini=pos
@@ -73,5 +98,5 @@ def aplicar(a,p,nuevos=None):
     return bytes(o)
 if __name__=='__main__':
     if len(sys.argv)!=4:raise SystemExit('Uso: python parche.py action52.nes Cheetahmen-NES.bps Cheetahmen.nes')
-    a,p,s=sys.argv[1:];r=aplicar(volcado(a),open(p,'rb').read());open(s,'wb').write(r)
+    a,p,s=sys.argv[1:];v=volcado(a);r=con_voces(v,aplicar(v,open(p,'rb').read()));open(s,'wb').write(r)
     print('Listo: %s, %d bytes, sha1 %s'%(s,len(r),hashlib.sha1(r).hexdigest()))

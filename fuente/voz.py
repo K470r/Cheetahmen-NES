@@ -1,5 +1,5 @@
 """Convierte la voz original ($F000, tocada por CPU) a DMC de 1 bit."""
-from math import tanh
+from math import tanh,floor
 def pcm(b):
     r=lambda a:b[a-0x8000]
     n=r(0xf000)|r(0xf001)<<8;t=r(0xf002);lv=r(0xf004);D=[r(0xf00a+i) for i in range(n)]
@@ -16,7 +16,8 @@ def voz_dmc(b,n):
     s,c=pcm(b);med=sum(s)/len(s);m=int(len(s)*c/ciclos);x=[]
     for i in range(m):
         t=i*ciclos/c;k=int(t);f=t-k;a=s[min(k,len(s)-1)];z=s[min(k+1,len(s)-1)]
-        x.append(min(127,max(0,tanh((a+(z-a)*f-med)*gan/TOPE)*TOPE+CENTRO)))
+        v=min(127,max(0,tanh((a+(z-a)*f-med)*gan/TOPE)*TOPE+CENTRO))
+        x.append(floor(v*1048576+.5)/1048576)          # redondeado: tanh varia en el ultimo digito entre programas, y aplicar.html debe dar lo mismo
     x+=[max(0,CENTRO-2*i) for i in range(24)]          # termina en 0: ruido y triangulo no quedan atenuados
     x+=[0]*((-(len(x)-8))%128)                         # largo 16n+1 bytes
     # busqueda por haz corta: minimiza el error suavizado
