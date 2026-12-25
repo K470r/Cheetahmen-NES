@@ -47,6 +47,16 @@ Direcciones de abajo: banco de la etapa 1 si no se dice otra cosa; en los demás
 - **Escrituras a la pantalla:** el original volvía a escribir $2000 y $2005 después de calcular el desplazamiento, muchas veces con la imagen ya saliendo (hasta 11 % de los cuadros en la etapa 3). Ahora se escriben una vez al principio del cuadro ($FF78). También se dejan pasar los intervalos ya empezados, y al cargar un nivel la pantalla se enciende dentro del intervalo vertical.
 - **Dibujos corridos:** el ataque a la izquierda de la etapa 4 (sprite 16) y la 5 (sprite 13) se dibujaba 16 y 12 píxeles a la derecha.
 
+- **Rematar a un jefe tocándolo:** la vida del jefe es $06C4+i, con el bit 7 como marca de jefe. El golpe del arma compara los 7 bits bajos con 0; el contacto comparaba el byte entero ($A3EF en la etapa 6), así que nunca daba 0. El jefe desaparecía y la etapa no terminaba. El código es igual en el volcado y en las seis etapas. Comprobado con los jefes de las etapas 2 y 6. En esta rama ya termina la etapa.
+
+## Un final (en estudio)
+- Al vencer al último jefe, $ABDA salta a $A942, que vuelve al banco 0: menú, sin mensaje.
+- Historia que ya cuenta el juego: un brazo mecánico mete a Action Gamemaster en el televisor, los tres prometen pelear por él y Apolo debe atrapar al Dr. Morbis. Nada se resuelve.
+- Espacio: el banco 7 tiene unos 32 KB libres y hay tres bancos CHR de 8 KB sin usar (13, 14 y 15).
+- Música: una sola canción, la misma en la introducción (solo la melodía) y en las seis etapas. El menú no tiene.
+- Letras: la página del menú trae mayúsculas, números y ! # ' + - . / ?. No tiene coma; se hace bajando el apóstrofo.
+- pruebas/final/: arma las pantallas con datos sacados del volcado y comprueba losas (256), sprites (64 y 8 por línea) y paletas.
+
 ## Pruebas
 - pruebas/: copiar mapper1.js y mapper228.js a jsnes 3.1.0 y registrarlos; hace falta una llamada a TRACE por instrucción en cpu.js.
 - El espejo horizontal de jsnes guarda la página 1 en $2800. Para probar cambios de espejo hay que llevar $2800 y $2C00 a $2400 en setMirroring, como en la consola.
