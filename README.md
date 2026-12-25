@@ -23,7 +23,7 @@ Errores del juego original:
 - **Salto infinito (etapas 2 y 3):** golpeando en el aire se podía volver a saltar sin tocar el piso, y pasarse etapas enteras por arriba. Ya no.
 - **Jefes que no dejaban terminar (etapas 2, 4 y 6):** si el último golpe se lo dabas al tocarlo, el jefe moría y la etapa se quedaba ahí para siempre. Ahora termina.
 - **El pozo de la etapa 5:** llevaba a un nivel que no existe, con el fondo roto. Ahora el cuarto secreto sigue a la etapa 6.
-- **Etapa 4:** al empezar, el fondo parpadeaba en amarillo y otros colores hasta tres segundos. Ahora empieza con sus colores.
+- **Etapa 4:** al empezar, toda la pantalla cambiaba sin control a azul, rosa, gris y otros colores durante unos segundos. Ahora empieza con los suyos. La pared amarilla que parpadea en la primera sala es del juego original y sigue igual.
 - **Número de etapa:** la tarjeta podía decir "LEVEL 3" en la 4 y "LEVEL 5" en la 6 después de un cuarto secreto.
 - **Cambio de etapa:** se quedaba sonando una nota mientras cargaba, y se veía la pantalla a medio dibujar.
 - **Caída de la etapa 2:** el fondo se ve completo, y Aries ya no se queda caminando en el aire al pasar bajo una roca.

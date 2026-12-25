@@ -999,8 +999,8 @@ nivel: lda #%d
         r.poner(L,a,bytes([0x20,S['nivel']&255,S['nivel']>>8])+b'\xea'*4,viejo=bytes.fromhex('a000b1268d3a03'))
 def colores(r):
     """Etapas 3, 4 y 5: el contador de la animacion de colores ($06E9) no se pone a cero al empezar y solo vuelve a 0 si pasa justo
-    por su tope. Si empezaba mas arriba, daba toda la vuelta leyendo colores de cualquier sitio: en la 4 el fondo
-    parpadeaba en amarillo, azul y blanco unos tres segundos. Ahora vuelve a 0 desde cualquier valor mayor."""
+    por su tope. Si empezaba mas arriba, daba toda la vuelta leyendo colores de cualquier sitio: en la 4 la pantalla
+    pasaba por azul, rosa y gris unos segundos. (La pared amarilla que parpadea en la primera sala es del juego.) Ahora vuelve a 0 desde cualquier valor mayor."""
     for L,t in((2,0x46),(3,0x0c),(4,0x0c)):
         a=r.buscar(L,'c9 %02x d0 05 a9 00 8d e9 06'%t);r.poner(L,a+2,b'\x90',viejo=b'\xd0')
 def guarda_parche(orig,d,f):

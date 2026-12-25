@@ -48,7 +48,7 @@ Direcciones de abajo: banco de la etapa 1 si no se dice otra cosa; en los demás
 - **Salto infinito (etapas 2 y 3):** un golpe en el aire pone $64 a 0, y la rutina de salto solo miraba $64 para saber si hay piso. En el original se llegó a 39 saltos seguidos sin apoyarse, y así se pasa por encima del borde superior. Ahora, si hay un golpe en marcha, se comprueba el piso de verdad antes de saltar.
 - **Jefe rematado al tocarlo:** la vida del jefe ($06C4+i, bit 7 = jefe) bajaba a 0 por contacto sin pasar por la rutina que termina la etapa. Jugando al azar contra el jefe, en el original quedaron bloqueadas 13 de 20 peleas en la etapa 2 y 18 de 20 en la 4; ahora ninguna.
 - **Cuartos secretos y número de etapa:** hay tres: etapa 1 (losa $F1), etapa 3 (hoyo, columnas $60 a $7F) y etapa 5 (hoyo, desde la columna $49). El cuarto es el nivel 9 ($0338/$0339 = 8), con una vida extra y un portal. El portal sumaba uno al número: la etapa 4 decía 3, y desde la 5 se pasaba a un nivel 9 o 10 que no existe, con datos de otra cosa. Ahora los bancos 3, 4 y 5 ponen su propio número al arrancar.
-- **Colores del principio (etapas 3, 4 y 5):** el contador $06E9 no se ponía a cero y solo volvía a 0 si pasaba justo por su tope. Si empezaba más arriba leía colores de cualquier sitio, entre 90 y 170 cuadros. Ahora vuelve a 0 desde cualquier valor mayor. La pantalla está apagada mientras se carga.
+- **Colores del principio (etapas 3, 4 y 5):** el contador $06E9 no se ponía a cero y solo volvía a 0 si pasaba justo por su tope. Si empezaba más arriba leía colores de cualquier sitio, entre 90 y 170 cuadros. Ahora vuelve a 0 desde cualquier valor mayor. La pantalla está apagada mientras se carga. La animación de la etapa 4 sigue: tres paletas cada 4 cuadros que hacen parpadear en amarillo la pared de la primera sala (losa $FE). Comprobado cuadro por cuadro: el cartucho completo, la ROM separada y la versión 9 tienen ahí el mismo mapa, las mismas losas y las mismas tres paletas; en la 9 no hay ningún cuadro con otros colores, tampoco en la simulación del core de MiSTer.
 - **Notas colgadas:** se calla el sonido ($4015=0) antes de cada cambio de banco; antes una nota quedaba fija de 8 a 12 cuadros.
 - **Dibujos corridos:** el ataque a la izquierda de la etapa 4 (sprite 16) y la 5 (sprite 13) se dibujaba 16 y 12 píxeles a la derecha.
 
@@ -106,8 +106,8 @@ Lista que circula de fallos del juego, comprobada en el original y en la versió
 | 4 | El jefe final aparece en ese nivel roto | No se reprodujo aparte; dependía del 3 | Ya no se puede llegar |
 | 5 | La etapa 4 dice "LEVEL 3" | Cierto, viniendo del cuarto secreto de la 3 | Corregido |
 | 6 | La etapa 6 dice "LEVEL 5" | Cierto solo si se arrastra el 5 | Corregido |
-| 7 | Parpadeo al entrar a la etapa 4 | Cierto, también entrando normal | Corregido |
-| 8 | Fondo amarillo al empezar la etapa 4 | Cierto, misma causa que el 7 | Corregido |
+| 7 | Parpadeo al entrar a la etapa 4 | Cierto, también entrando normal: la pantalla entera pasa por azul, rosa y gris | Corregido |
+| 8 | Fondo amarillo al empezar la etapa 4 | Es del juego: la pared de la primera sala alterna tres amarillos ($18, $28 y $38), uno cada 4 cuadros, con una tabla de la propia etapa | Igual que el original |
 | 9 | Texto de Apolo ilegible | Cierto | Corregido desde la versión 4 |
 | 10 | Fallo compartido con Billy Bob | Es otro juego del cartucho | No aplica: la ROM no lo trae |
 | 11 | Carga niveles 9 y 10 | Cierto, igual que el 3 | Corregido |
