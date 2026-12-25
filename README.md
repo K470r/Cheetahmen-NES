@@ -18,8 +18,14 @@ Errores del juego original:
 - **Música:** se callaba cada vez que golpeabas o te golpeaban. Ahora suenan la música y el golpe al tiempo.
 - **Zonas de golpe:** no coincidían con los dibujos. Ahora el golpe llega hasta la punta del arma o del puño, y el cuerpo cubre al personaje.
 - **Vida:** el juego ya ponía una marca por cada punto de vida, pero con un dibujo vacío. Ahora se ven cuatro corazones.
-- **Vidas y puntaje:** solo salían en la tarjeta antes de cada nivel. Ahora se ven mientras juegas.
+- **Vidas y puntaje:** solo salían en la tarjeta antes de cada nivel. Ahora se ven mientras juegas, también en los cuartos secretos.
 - **Barreras invisibles (etapa 1):** ya se camina por toda la arena dibujada, y Aries no se queda atrapado en el muro junto a la escalera.
+- **Salto infinito (etapas 2 y 3):** golpeando en el aire se podía volver a saltar sin tocar el piso, y pasarse etapas enteras por arriba. Ya no.
+- **Jefes que no dejaban terminar (etapas 2, 4 y 6):** si el último golpe se lo dabas al tocarlo, el jefe moría y la etapa se quedaba ahí para siempre. Ahora termina.
+- **El pozo de la etapa 5:** llevaba a un nivel que no existe, con el fondo roto. Ahora el cuarto secreto sigue a la etapa 6.
+- **Etapa 4:** al empezar, el fondo parpadeaba en amarillo y otros colores hasta tres segundos. Ahora empieza con sus colores.
+- **Número de etapa:** la tarjeta podía decir "LEVEL 3" en la 4 y "LEVEL 5" en la 6 después de un cuarto secreto.
+- **Cambio de etapa:** se quedaba sonando una nota mientras cargaba, y se veía la pantalla a medio dibujar.
 - **Caída de la etapa 2:** el fondo se ve completo, y Aries ya no se queda caminando en el aire al pasar bajo una roca.
 - **Fondo:** ya no salta a media imagen.
 - **Ataques a la izquierda:** Hércules (etapa 4) y Apolo (etapa 5) ya no se corren de lado al atacar.
@@ -27,12 +33,15 @@ Errores del juego original:
 
 Cambios para jugar mejor:
 
+- **Un final:** el original volvía al menú sin decir nada después del último jefe. Ahora cuenta qué pasó con el Dr. Morbis y los mutantes en ocho escenas, y el tema del juego cierra en tono mayor. A, B o Start pasan cada escena, y THE END espera a Start.
 - **ROM propia:** arranca directo en la introducción de The Cheetahmen. En el menú, "MAIN MENU" pasa a ser "INTRO".
 - **Botones:** B golpea o dispara y A salta, al revés que el original. La etapa 1 no tiene salto, tampoco en el original.
 - **Start** omite la introducción y el texto que presenta a cada personaje.
 - **Después de un golpe** hay un momento sin daño.
 
-Lo que sigue como en el original: tocar a un enemigo lo elimina y te quita un corazón, cada enemigo da 100 puntos (400 en la etapa 4) y, al terminar la etapa 6, el juego vuelve al menú sin un final.
+Lo que sigue como en el original: tocar a un enemigo lo elimina y te quita un corazón, y cada enemigo da 100 puntos (400 en la etapa 4). Los hoyos con cuarto secreto de las etapas 1, 3 y 5 siguen siendo atajos: dan una vida y pasan a la etapa siguiente.
+
+En [`NOTAS.md`](NOTAS.md#fallos-conocidos-revisados) está la lista de los fallos conocidos del juego, uno por uno, con lo que se encontró en cada caso.
 
 ## Qué necesitas
 
@@ -125,6 +134,6 @@ Comparte solo el parche `.bps`, nunca los `.nes`.
 NES 2.0, mapper 1 (MMC1, SLROM), 256 KB PRG + 128 KB CHR, sin RAM extra ni batería. Probado en emulador y en un MiSTer real. Falta probarlo en una NES real.
 
 - `fuente/`: el código de los arreglos y un ensamblador 6502 pequeño.
-- `parche/`: el parche BPS y el SHA-1 de la ROM que produce. El parche lleva el código nuevo y unos 1 700 bytes de las voces de golpe, convertidas desde el sonido original a otro formato. Todo lo demás lo copia de tu volcado.
+- `parche/`: el parche BPS y el SHA-1 de la ROM que produce. El parche lleva el código nuevo, los dibujos nuevos del final y unos 1 700 bytes de las voces de golpe, convertidas desde el sonido original a otro formato. Todo lo demás lo copia de tu volcado.
 - `pruebas/`: herramientas de medición con jsnes 3.1.0 y una simulación del core de MiSTer.
 - [`NOTAS.md`](NOTAS.md): cómo funciona el juego por dentro y cada arreglo en detalle.

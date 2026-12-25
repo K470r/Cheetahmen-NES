@@ -45,20 +45,22 @@ Direcciones de abajo: banco de la etapa 1 si no se dice otra cosa; en los demás
 - **Parado en el aire al bajar (etapa 2):** antes de mover el fondo, el juego mira si hay roca encima, como si se subiera ($ABBD). Al pasar bajo la plataforma triangular o la pared derecha, la pantalla dejaba de bajar y el jugador quedaba andando en el aire. También en el original. Ahora esa comprobación no se hace mientras se baja.
   Además, en el borde derecho (x mayor de 239) se pisaban losas de la pantalla siguiente, que no se ven; el jugador ya no pasa de ahí en ese tramo ($917A y $B5FB).
 - **Escrituras a la pantalla:** el original volvía a escribir $2000 y $2005 después de calcular el desplazamiento, muchas veces con la imagen ya saliendo (hasta 11 % de los cuadros en la etapa 3). Ahora se escriben una vez al principio del cuadro ($FF78). También se dejan pasar los intervalos ya empezados, y al cargar un nivel la pantalla se enciende dentro del intervalo vertical.
+- **Salto infinito (etapas 2 y 3):** un golpe en el aire pone $64 a 0, y la rutina de salto solo miraba $64 para saber si hay piso. En el original se llegó a 39 saltos seguidos sin apoyarse, y así se pasa por encima del borde superior. Ahora, si hay un golpe en marcha, se comprueba el piso de verdad antes de saltar.
+- **Jefe rematado al tocarlo:** la vida del jefe ($06C4+i, bit 7 = jefe) bajaba a 0 por contacto sin pasar por la rutina que termina la etapa. Jugando al azar contra el jefe, en el original quedaron bloqueadas 13 de 20 peleas en la etapa 2 y 18 de 20 en la 4; ahora ninguna.
+- **Cuartos secretos y número de etapa:** hay tres: etapa 1 (losa $F1), etapa 3 (hoyo, columnas $60 a $7F) y etapa 5 (hoyo, desde la columna $49). El cuarto es el nivel 9 ($0338/$0339 = 8), con una vida extra y un portal. El portal sumaba uno al número: la etapa 4 decía 3, y desde la 5 se pasaba a un nivel 9 o 10 que no existe, con datos de otra cosa. Ahora los bancos 3, 4 y 5 ponen su propio número al arrancar.
+- **Colores del principio (etapas 3, 4 y 5):** el contador $06E9 no se ponía a cero y solo volvía a 0 si pasaba justo por su tope. Si empezaba más arriba leía colores de cualquier sitio, entre 90 y 170 cuadros. Ahora vuelve a 0 desde cualquier valor mayor. La pantalla está apagada mientras se carga.
+- **Notas colgadas:** se calla el sonido ($4015=0) antes de cada cambio de banco; antes una nota quedaba fija de 8 a 12 cuadros.
 - **Dibujos corridos:** el ataque a la izquierda de la etapa 4 (sprite 16) y la 5 (sprite 13) se dibujaba 16 y 12 píxeles a la derecha.
 
-- **Rematar a un jefe tocándolo:** la vida del jefe es $06C4+i, con el bit 7 como marca de jefe. El golpe del arma compara los 7 bits bajos con 0; el contacto comparaba el byte entero ($A3EF en la etapa 6), así que nunca daba 0. El jefe desaparecía y la etapa no terminaba. El código es igual en el volcado y en las seis etapas. Comprobado con los jefes de las etapas 2 y 6. En esta rama ya termina la etapa.
-
-## Un final (en estudio)
-- Al vencer al último jefe, $ABDA salta a $A942, que vuelve al banco 0: menú, sin mensaje.
-- Historia que ya cuenta el juego: un brazo mecánico mete a Action Gamemaster en el televisor, los tres prometen pelear por él y Apolo debe atrapar al Dr. Morbis. Nada se resuelve.
-- Espacio: el banco 7 tiene unos 32 KB libres y hay tres bancos CHR de 8 KB sin usar (13, 14 y 15).
-- Música: una sola canción, la misma en la introducción (solo la melodía) y en las seis etapas. El menú no tiene.
-- Letras: la página del menú trae mayúsculas, números y ! # ' + - . / ?. No tiene coma; se hace bajando el apóstrofo.
-- Guion: ocho escenas fijas con texto en inglés (guion.py): derrumbe, cápsula, los tres actúan, consola de los collares, Aries invierte la señal, entrega de Morbis, santuario y amanecer. Falta el visto bueno antes de programarlas.
-- Choque con el juego: el último jefe de la etapa 6 es un buitre, no Ape Man. No hay ningún simio entre los personajes.
-- Las ocho escenas usan de 60 a 187 losas de fondo cada una; juntas caben en los tres bancos CHR libres si comparten página de dos en dos. Hay que pasar el MMC1 a bancos CHR de 4 KB durante el final.
-- pruebas/final/: arma las pantallas con datos sacados del volcado y comprueba losas (256), sprites (64 y 8 por línea) y paletas.
+## El final
+- Está en el banco 7 (el del arranque), en `fuente/final.py`. Al vencer al último jefe, la etapa 6 saltaba a $A942 y de ahí al menú; ahora $ABDA pasa por $F010 al banco 7, y al terminar se vuelve al banco 0 como antes.
+- `fuente/escenas.json` lleva solo dibujos y textos propios. Los personajes, las letras y la música se copian del volcado al construir. En la escena 8 y en THE END las letras son propias, porque ahí el fondo negro es otro número de color.
+- Los personajes que van en el fondo (escenas 3, 5 y 8) están en la cuadrícula de 8x8 y con el orden de colores de su paleta, así que sus losas son las del volcado sin retocar y el parche las copia en vez de llevarlas.
+- Gráficos: cinco páginas de 4 KB en los bancos CHR 13 a 15, con el MMC1 en modo de 4 KB ($8000 = $12) durante el final y de vuelta a 8 KB al salir. Entre 60 y 178 losas de fondo por escena, hasta 64 sprites y 8 por línea.
+- Pantallas de 1 KB sin comprimir en $8400 a $A3FF. Se cargan con la imagen apagada; la paleta sube y baja en cuatro pasos.
+- Música: el motor ($B7A0 a $BEC5) y la canción ($DFB0 a $E84E) del banco 1, en las mismas direcciones. En las escenas 1 a 7 suena igual que en el juego. En la 8 empieza en la melodía (768 pasos adelantados en silencio) con otra tabla de notas que sube medio tono la b, re b, mi b y sol b: la canción queda en fa mayor. El triángulo, que ahí estaba callado, lleva un bajo nuevo.
+- Cada escena dura 480 cuadros. A, B o Start la pasan; la última solo termina con Start.
+- Probado: ocho escenas iguales al guion punto por punto; el jefe vencido jugando (4 veces) lleva al final y Start al menú; 40 000 cuadros en THE END sin colgarse; las ocho escenas se ven bien en la simulación del core de MiSTer.
 
 ## Pruebas
 - pruebas/: copiar mapper1.js y mapper228.js a jsnes 3.1.0 y registrarlos; hace falta una llamada a TRACE por instrucción en cpu.js.
@@ -82,11 +84,39 @@ Direcciones de abajo: banco de la etapa 1 si no se dice otra cosa; en los demás
 
 ## Otros errores vistos (sin tocar)
 - Tocar a un enemigo lo mata y quita uno de los cuatro puntos de vida ($0334); al cuarto se pierde una vida. Es igual en el original.
-- Hay un premio que da una vida extra (tipos 3 y 4, etapas 1, 3 y 5), pero no apareció en ningún recorrido.
-- El juego no tiene final: al terminar la etapa 6 vuelve al menú.
+- El premio que da una vida extra (tipos 3 y 4) está en los cuartos secretos de las etapas 1, 3 y 5.
+- El original no tiene final: al terminar la etapa 6 vuelve al menú. Ver "El final".
+
+## Fallos conocidos revisados
+Lista que circula de fallos del juego, comprobada en el original y en la versión 8. "Azar" quiere decir partidas jugadas por el emulador con botones al azar.
+
+| # | Fallo | En el original | Versión 8 |
+|---|---|---|---|
+| 1 | Salto infinito | Cierto, solo en las etapas 2 y 3 | Corregido |
+| 2 | Salir por el borde superior | Cierto, consecuencia del 1 | Corregido |
+| 3 | El pozo de la etapa 5 lleva a un nivel roto | Cierto | Corregido: sigue a la etapa 6 |
+| 4 | El jefe final aparece en ese nivel roto | No se reprodujo aparte; dependía del 3 | Ya no se puede llegar |
+| 5 | La etapa 4 dice "LEVEL 3" | Cierto, viniendo del cuarto secreto de la 3 | Corregido |
+| 6 | La etapa 6 dice "LEVEL 5" | Cierto solo si se arrastra el 5 | Corregido |
+| 7 | Parpadeo al entrar a la etapa 4 | Cierto, también entrando normal | Corregido |
+| 8 | Fondo amarillo al empezar la etapa 4 | Cierto, misma causa que el 7 | Corregido |
+| 9 | Texto de Apolo ilegible | Cierto | Corregido desde la versión 4 |
+| 10 | Fallo compartido con Billy Bob | Es otro juego del cartucho | No aplica: la ROM no lo trae |
+| 11 | Carga niveles 9 y 10 | Cierto, igual que el 3 | Corregido |
+| 12 | La cámara se bloquea | Cierto en la escalera de la 1 y la caída de la 2 | Corregido en las versiones 6 y 7; 0 casos nuevos en 640 partidas al azar |
+| 13 | Jefe muerto y la etapa no termina | Cierto, etapas 2, 4 y 6 | Corregido |
+| 14 | El contacto con el jefe quita toda la vida de golpe | Cierto: un punto cada 2 cuadros | Corregido: unos 20 cuadros sin daño entre golpes |
+| 15 | Zonas de golpe | Cierto | Corregido desde la versión 4; 0 fallos en 24 000 casos |
+| 16 | Enemigos que se atraviesan sin daño | Cierto, misma causa que el 15 | Corregido |
+| 17 | Golpear en el aire cancela la caída | No se reproduce: la caída sigue después del golpe (170 golpes) | Igual |
+| 18 | Retroceso errático | El juego no tiene retroceso | No aplica |
+| 19 | Se pierden vidas o puntaje entre etapas | No se reproduce en los cinco cambios, con 1 y 2 jugadores | Igual; los corazones se rellenan, por diseño |
+| 20 | Depende del menú de Action 52 | Cierto | Corregido: arranca solo |
+| 21 | Música en las transiciones | Cierto en parte: una nota fija de 8 a 12 cuadros al cambiar de etapa | Corregido |
 
 ## Recorrido completo
 - explora.mjs (vida infinita; caer a un hoyo sí cuenta) llegó al final de las seis etapas con la ROM completa, incluido el jefe final. Cada etapa se probó por separado, entrando con el salto de banco normal.
 - Repetido con los botones nuevos y la etapa 1 sin barreras: las seis etapas se terminan otra vez.
 - Versión 7: las seis etapas completas desde el comienzo; 380 muertes repartidas por las seis y 70 durante la caída de la etapa 2, sin muertes solas al volver; 3 450 caídas en la etapa 2 sin quedarse en el aire; 116 golpes sin cortar la música.
+- Versión 8: las seis etapas completas otra vez, cada una desde su comienzo; 70 muertes repartidas por las seis sin muertes solas al volver; 0 saltos desde el aire en las etapas 2 y 3; marcador igual a la memoria en las seis.
 - Los saltos más justos están en la etapa 5, columnas 132 a 143, y son iguales que en el original.

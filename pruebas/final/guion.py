@@ -59,7 +59,7 @@ for x in range(16,240,16):d.rectangle((x,128,x+14,141),fill=0x10);d.rectangle((x
 for x,y,r in((84,64,6),(108,92,8),(140,104,6),(164,84,7),(120,70,4)):d.polygon([(x-r,y),(x-r//2,y-r),(x+r,y-r//2),(x+r-1,y+r//2),(x,y+r)],fill=0x13,outline=0x23)
 s=cod(cuad(im),[[NG,3,0x13,0x23],[NG,0,0x10,0x30],[NG,0x0a,0x1a,0x2a],[NG,NG,0x20,0x28]],nom='1');spal(s,HER,[0x16,0x27,0x30])
 actor(s,5,17,2,206,104,0);actor(s,5,17,1,128,120,0)
-texto(s,["APE MAN FELL, AND THE LAB","OF DR. MORBIS BEGAN TO","COLLAPSE UNDER ITS OWN","MACHINES."]);G.append((s,'Ape Man cayó y el laboratorio del Dr. Morbis\nempezó a hundirse bajo sus propias máquinas.'))
+texto(s,["THE LAST MUTANT FELL, AND","THE LAB OF DR. MORBIS","BEGAN TO COLLAPSE UNDER","ITS OWN MACHINES."]);G.append((s,'El último mutante cayó y el laboratorio del Dr. Morbis\nempezó a hundirse bajo sus propias máquinas.'))
 # 2 ---------------------------------------------------------------- la capsula
 im=lienzo();d=D(im)
 for x in range(16,240,32):d.rectangle((x,16,x+31,127),fill=NG,outline=0x01);d.line((x+3,19,x+3,124),fill=0x11)
@@ -182,8 +182,8 @@ for a in([(118,118),(124,130),(120,142)],[(150,116),(146,128),(152,140)],[(190,1
 d.rectangle((112,48,223,95),fill=U);d.rectangle((112,96,255,111),fill=U)
 d.rectangle((224,96,255,111),fill=U)
 for L,x in((0,136),(2,168),(4,200)):fondo(im,L,0,0,x,112,HER)
-d.polygon([(228,98),(232,96),(238,109),(234,111)],fill=0x17,outline=NG)
-d.arc((241,96,254,108),180,360,fill=NG);d.line((247,97,247,111),fill=0x17);d.line((248,97,248,111),fill=NG);d.line((241,103,254,103),fill=NG)
+d.polygon([(212,98),(216,96),(222,109),(218,111)],fill=0x17,outline=NG)
+d.arc((225,96,238,108),180,360,fill=NG);d.line((231,97,231,111),fill=0x17);d.line((232,97,232,111),fill=NG);d.line((225,103,238,103),fill=NG)
 P=[[U,0x04,0x14,0x16],[U,NG,0x12,0x22],[U,NG,0x17,0x07],[U,NG,0x20,0x28]]
 s=cod(cuad(im),P,nom='8')
 F0=dict(F)
@@ -193,8 +193,8 @@ def txt8(y,t):
     x=(32-len(t))//2
     for i,ch in enumerate(t):
         s.c[y][x+i]=F[ch];s.a[y>>1][x+i>>1]=3
-for i,t in enumerate(["IF DANGER EVER RETURNS,","THE CHEETAHMEN WILL","BE READY."]):txt8(18+2*i,t)
-grande(s,25-1,"THE END",3)
+for i,t in enumerate(["IF DANGER EVER RETURNS,","THE CHEETAHMEN WILL","BE READY."]):txt8(19+2*i,t)
+grande(s,26,"THE END",3)
 F.update(F0);G.append((s,'Si el peligro regresa, los Cheetahmen\nestarán listos. Fin.'))
 ok=1
 for i,(s,c) in enumerate(G):

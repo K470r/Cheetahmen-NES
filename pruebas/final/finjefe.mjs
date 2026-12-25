@@ -1,0 +1,5 @@
+// desde poco antes del ultimo jefe, gana jugando y sigue hasta THE END y el menu
+import {mk,h} from '../lib.mjs';import fs from 'fs';import zlib from 'zlib';const [,,rom,est,seed]=process.argv;const g=mk(rom);const S=zlib.inflateRawSync(fs.readFileSync(est)).toString();
+let r=+seed||3;const rnd=n=>(r=(r*1103515245+12345)&0x7fffffff,(r>>8)%n);let salto=null;globalThis.TRACE=c=>{if(c.REG_PC===0xffe1)salto=c.REG_ACC>>1;};
+let ok=0,int=0;const modo={toque:0,golpe:0};while(ok<+(process.argv[5]||5)&&int<400){int++;g.load(S);salto=null;let q='';for(let i=0;i<3000&&salto===null;i++){g.m[0x334]=4;if(i%12===0)q=['A','R','L','RA','LA','RB','LB',''][rnd(8)];g.run(1,q);if(g.m[0x5e]!==2&&g.m[0x5e]!==9&&salto===null&&g.m[0x5e]!==3)break;if(g.m[0x5e]===3)break;}
+ if(salto===null)continue;const s0=salto;g.run(1,'');let vis=new Set(),n=0;for(;n<6000&&!(g.m[0x10]===7&&g.m[0x14]===4);n++){g.run(1,rnd(3)?'':'A');vis.add(g.m[0x10]);}g.run(200,'A');const quieto=g.m[0x10];g.run(5,'');g.run(6,'T');salto=null;g.run(120,'');console.log('gano en intento',int,'banco',s0,'escenas',[...vis].join(),'THE END en',n,'aguanta A:',quieto===7,'tras Start banco',salto,'estado',g.m[0x5e]);ok++;}

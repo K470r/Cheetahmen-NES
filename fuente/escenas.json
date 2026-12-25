@@ -1,0 +1,656 @@
+[
+{
+"texto": [
+"THE LAST MUTANT FELL, AND",
+"THE LAB OF DR. MORBIS",
+"BEGAN TO COLLAPSE UNDER",
+"ITS OWN MACHINES."
+],
+"fondo": [
+[
+15,
+3,
+19,
+35
+],
+[
+15,
+0,
+16,
+48
+],
+[
+15,
+10,
+26,
+42
+],
+[
+15,
+15,
+32,
+40
+]
+],
+"sprites": [
+15,
+15,
+32,
+40,
+15,
+22,
+39,
+48,
+15,
+15,
+15,
+15,
+15,
+15,
+15,
+15
+],
+"dibujo": "eNrtnMuSozAMALfKH+Ctyo2rbvn/D9zNi2AwtmwLMKT7xiSTURthy4KM9wAAAAAAAADwa7hCrhavazze3d84Pvzxxx9//H/Uv4bYB4mYekY+zixU+3GVR7iWAyDu8ZnS73Uwl3fm/u+Plr79PwE+XrcbAJn8vfgYdOE/icx5ywGQ2d9bDsHx/mFM73y10m9el7b2n5+QhH9mZZDoT3r3XzmWqL0k9aUHf6t6Qeb2kR+GE/3yd7ruP+Sui9m5z8wLr3UuuEKkq3qz+DqR8LpfvS7CeV4u4/+Jf1IXrPpP5nlZmQ7P5/80GDPa+fUBCOY5uZD/5Hp26WVuWudF33ZCfy+x1yW+7rvZSun8JfI/8rpEFwo3qwV68P/zprJfIJrSQIp+Nb3+p+K19s/ngWjyQnL1Y0kenMR/MgDiL+svidclv7+TH/BP7W/O7p+OXyLrfsH49e8v+dfF/7R/1k8O96/f/0t1caB9x+ZFTxxl/Sdl/YGi+rEu3hL/vyuo/fN9S3GG/pp4T+gf3z+dwF/Rt8Rfs47IMf7N85+0z48l/tbzXzf+Xvr1b1rdRXnXXvLr/0H+tectl9eledKNf9DnNvJX3P/sx//2ef4hX/9f0F9uD8Z74Sb+mvufffk/hyC7/xd/Of9R//8AWPmLP8K/7j7Awt8g/3X+5gzDcL/fhyhr+/+pftu6rn1TKl4fidfcf1bPz09/e/2nvf+9iNcP+/tP5r9kXST6/c+5/MdLIO0/rpDZ/o/6/vc8Xj8c4v/KAEn2veW7Qub8zuf/PLmZef+bIrn81t//n8XrB1v/8NKq7te4UH9D/7up/z3MLeW+LZ3/mv6mq/T3K/Ga+1chQYUgrp6VeP3d2H8t/yvPWzBHWDzfOffPxVs5/71/0Oy/eMDP1t9n463z/2RVu7/bxX893n78xZv7+2Ejf7v8V/uLNPhb57/Z/Kf2l0+dWODvFfF245/ZJ76raSny9/v5u1YkXyi8hkC9/r8PhqPq/7JjydQJt7ChqKj/7P0Xw2Dnn67vJ/rfejkT73hk5n9f5EH//r4zf4nPc+l5bamf958ed5T/n45P2f1/6cO/ff4bbwsVPv8g9f6+P//pnTFl/1cK/f3e/vr9fmQpF/Wvatd/v3P+6/Ig8L+V7fffvRJd/ec39f+2F8r8Q/1C/1evpMo/EW+N/3cd3NXf6/c/i/DvPfhH9Df4PnPgP2zhb5T/G/qPF8BrD2yc/0bz36b+w0S/o/2/7Ob/DG4//6KOf8GTAS39fz/s6K/u84TPBdmd92T/u6P+h0Tsy/uc5/XP1DHhc4O9+c8Goi5fJdfnvJX/X58V/9V46/znHRDD/p9fbBDb/f16vJ36lz03t7u/Tf7v5z8Y5/+G/f/G6uD093/ibZ6m+58n9Fc+N3hdf91zg7r6fzijv+a5wUv7K54bvLa/+vsQaX8/nNXfd+Wvwx3MZmIm3//f47yXxYu/3r/5+/87+3f3/w/wP7U/8x/+bd//33H97/L7/zvmAf74448//kd+///4OqCReel4tWP88U/7hxPH1Y7xxx9//PHHH3/88cdfv40+P/gDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIA1/wCkY2Hd",
+"en_fondo": [],
+"actores": [
+[
+5,
+17,
+2,
+206,
+104,
+0,
+false
+],
+[
+5,
+17,
+1,
+128,
+120,
+0,
+false
+]
+]
+},
+{
+"texto": [
+"DR. MORBIS RAN TO HIS POD",
+"WITH THE LAST OF THE SERUM.",
+"BUT HE WAS NOT ALONE..."
+],
+"fondo": [
+[
+15,
+1,
+17,
+33
+],
+[
+15,
+0,
+16,
+48
+],
+[
+15,
+10,
+26,
+42
+],
+[
+15,
+15,
+32,
+40
+]
+],
+"sprites": [
+15,
+15,
+32,
+40,
+15,
+15,
+15,
+15,
+15,
+15,
+15,
+15,
+15,
+15,
+15,
+15
+],
+"dibujo": "eNrt3cF2ojAYgNHM1g3M1l23XfH+Tze1iiCgSakO5ud+m54jpfUGMcnpads0kiRJkiRJz+3Pxm3uzw3Pi4/zb+7/m3n+Lz3Oz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/P/7/8r//2/Pz8/Pz8/Pz8/Pz89fi7S/v0d6P25+8m7cw/Uq8agMr9XTsyrxmAuv03/FUDULW/O/sX74b4/jS9/IM/xfen1M4vd/9Am1Jw/4jfLSyEigegUv8Xf/B3s7VA05YOQNb/kWkT/5d+7O+mS6HmdDyF9aepv5usBM/+FNR/5j++/0sHIOt/9e+PrvG3Zf42pv9y+a8DMN8OXPglL4Aa/W2pv43oTxP/wn5w8KfI/vMAzP1XfnT/9wDM/AM/vP9rAGZ7whE/vr+dn9GG96dSf+IP6P/JVw/of/r2m5+/rv3fd+3Dzp8T9PrnB6CUX+nrP/XzYD/f3X5M5+Ox7//+Ck/9/eOp2Yf/+0a4+NPo8eDv/ylT/PnvCfrK5//1+s9TZc/vvdc/Ky99ff6UujvAR/h7Z0XyP355RPWnogkg8PUvmv/u+Q+n9uw/Ho+V+5uS5c8d/4lfOAA5/29/PvyL97+C9U9of5Nf/i37D8fP4gHgf+3fl/7V/J9d/y6e1fOLBuCt/U1u+R/d32R2P0tnHY5Dhz36x9Xubx7v/9btGrb3D+vz9sn9+Pnx82/oT0+Ovwb/MDft1H9dm+zSP9qf8u/PP96f8u/Of7M/5Q/vX3zz6wdgh/6b/Xl4f+bzo/s/Nu7drv+7/f9Dfn5+fn7+NeXmX37+yP53j5+fn1+SJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJD2vf1ognZM=",
+"en_fondo": [],
+"actores": [
+[
+2,
+1,
+0,
+36,
+72,
+0,
+false
+],
+[
+4,
+1,
+0,
+66,
+104,
+0,
+false
+],
+[
+0,
+2,
+0,
+98,
+136,
+0,
+false
+]
+]
+},
+{
+"texto": [
+"HERCULES BROKE THE PILLARS,",
+"ARIES THE CONTROLS, AND",
+"APOLLO STOPPED THE POD",
+"WITHOUT HURTING MORBIS."
+],
+"fondo": [
+[
+15,
+1,
+17,
+33
+],
+[
+15,
+0,
+16,
+48
+],
+[
+15,
+10,
+26,
+42
+],
+[
+15,
+15,
+32,
+40
+]
+],
+"sprites": [
+15,
+15,
+32,
+40,
+15,
+15,
+15,
+15,
+15,
+15,
+15,
+15,
+15,
+15,
+15,
+15
+],
+"dibujo": "eNrt21tyozAQQFFlBWgJzh+fvf/VJRhsQMgigCKk7nuqZjJ5VGpuI55xug4AAAAAAAAAAAAAAAAAUJ5M6vzfPQ6+f7a+2gmcHEB/uL7WCTwex96f+vv1BCSRH/xTxRLo+2ACkTTxi+aqjwLH9ZPlxk7l1zaAx0V9H5lAsPj9ureqAfQZxb6/Czf/3O+6/SNHQ/3Reue3m/v1Ae9cBQPIvv/H8yVyIbQZwM0TyHL8X+fP/bK5Fuh8OIBbl0Ce8/8y3/tlv4SXQt3weaf2+s+F/RJcCY79run8bic/vf/XNIDcxvz9fq+zf9r87wFsbwemfKUL4JW/369yAbigP3I/OPc7zf3jALb973xt/RL0Pwew6Z/z1W1/Cfr99rJuma9v/Q/3dst+v/0Sr7n/dwJuvQBS/U7n8e9gvyjrP/zF0hknTODwHfs1rc+r6n735JPGr1G6mvcHcDV/ePR05U+Bc8BzAq/z3fqtGz+v+5D22sJh/+vjF/MrXwGLTjf3u8XHOwObP8H2BGxc1diu/zACc9e2puMBAKrOZWb7V/fv9k7rLvU4o7lpHN+KO0+1Glsc65ps/c2M47dG/r+/3n3lRL/7y8PdVhbH8f4PR47s46i9PzmODGNorD/34mi7//o4VPWf2Fc09/9lcZTr9zf333p/Zf3JbFz8ZTvXv2eK+v70D8P8/XvcvA8Y698cA831FzgHpl7qaLlfDPbLOt9av8wDEHvrf3ip5/vXAe3t/zJvdzF4/JN54YvB4/9ix5eKzn++/PlP6jn/F7kHrPf6p9A9VbXXv1b7yz77qLC/6LOvKvs/nvfy3wE/+4fffY39TT/99Ku87m3z+Ge5/3+extPfyvWPmf4P179W+rn/o5/+Yv2Zf/79rRz9aV/K0U8//fTTTz/99NNPP/300w8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAM76AX5Bn6k=",
+"en_fondo": [
+[
+2,
+2,
+0,
+48,
+128,
+[
+15,
+32,
+40
+],
+false
+]
+],
+"actores": [
+[
+4,
+2,
+0,
+46,
+64,
+0,
+false
+],
+[
+0,
+3,
+0,
+158,
+128,
+0,
+false
+],
+[
+5,
+17,
+1,
+206,
+108,
+0,
+false
+]
+]
+},
+{
+"texto": [
+"THEN THEY FOUND IT. ONE",
+"CONSOLE RULED THE COLLARS",
+"OF EVERY MUTANT",
+"ON THE ISLAND."
+],
+"fondo": [
+[
+15,
+6,
+22,
+38
+],
+[
+15,
+0,
+16,
+48
+],
+[
+15,
+10,
+26,
+42
+],
+[
+15,
+15,
+32,
+40
+]
+],
+"sprites": [
+15,
+22,
+38,
+8,
+15,
+1,
+17,
+48,
+15,
+21,
+38,
+5,
+15,
+15,
+42,
+48
+],
+"dibujo": "eNrt3btygkAUgOFUKWiwSrEPYLFV3v/pEjOgoLLcnIyc/b4u40jmP1wkwJi2BQAAAGpzCk6//pKP4PTr169fv379+vUX+redYu59/6uXp1//5v4N1w92vf/Vy9OvX79+/fr169evX/9b9edcc3/OTVOYQOz+fKm/mJxA5P4+vjSBuP2j+skJRO1/qJ+YQND+QX0qTiBk/3Dlp5TG20D8/uGmn6rrH+/5aWYA4frHx730ewZQHECw/rvDfqqs/+5DL/X90wOI3J8GpgYQqv9x9dfcn9KCAcTtT2nJACL1Pzvlv82h1v7h3wHX6wHXAQTqL+d3f/7or7k/8v6fH9axfv3V9K/Z+6vqf7o9hOvPzZr+eOf/tfev2//1x/38W5VfVX9/JAh6/S8v689hr//muaP+37MQce//zPU/uf0V9vrfRH9uK+lvFq39cPc/cvn41wbvL04gb7qferD+wTNf46NhTc8/3Z566+xc3tH6/zaCYnb0/n9bnn79+vXr169f/9p+3/+gv9p+3/+jX79+/fr169evX7/+wP3fwemfvV7k/x/o13+6v+jU70FHfV2/fv369fv8069fv36Asq9O//Nn5yiv7+4/n8/F3//mr+u3/evXr18/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8Do/kWKEgg==",
+"en_fondo": [],
+"actores": [
+[
+1,
+10,
+0,
+56,
+94,
+0,
+false
+],
+[
+3,
+9,
+0,
+200,
+95,
+1,
+false
+]
+]
+},
+{
+"texto": [
+"ARIES DID NOT DESTROY IT.",
+"HE REVERSED THE SIGNAL,",
+"AND EVERY MUTANT",
+"WAS FREE."
+],
+"fondo": [
+[
+15,
+1,
+17,
+48
+],
+[
+15,
+0,
+16,
+48
+],
+[
+15,
+10,
+26,
+42
+],
+[
+15,
+15,
+32,
+40
+]
+],
+"sprites": [
+15,
+15,
+32,
+40,
+15,
+22,
+38,
+8,
+15,
+21,
+38,
+5,
+15,
+15,
+15,
+15
+],
+"dibujo": "eNrtnG1u4yAQQPcG5DdH4Bf3P91W2Satu0kK8x3rPamylCKmbxhwHRu3BgAAAAAAAADQWv/vk7HS6NrwouRRqMfRxuKf5OP/RL9d/qi4tOUEBPovDv/4aKf3v3YjKoCeO/zXVh/+8sj//B+XQFwBdIX+3X9+frp1vPlLE9DTh//mP29ic/Vo4W+SANXwf/rP28DO5ePBP7MAZP63Rlf/eVea68eD/9qS6+Gv07/6fw3pzs/RPy0BXRLjq8239X9u1sDRfykBxf331oAS/kr9w/l/bp4Djv45CZBE+N7k4L95/OG/svK4+4+27a/9/1cc28BfO/ym/gkFIOj/2EJ9/auK7u+/9N2AGWN/fnbf6d8j9SXxe2r55/urErCfXV/9BT1X/+zhj54A+Bcrf8EE6Gea/rELAP7a2AEJcFwACk7/0AUA/72eI/T3/wr88T/P8h94Aii5/AUugDXLP24C4I8//vjjjz/++OOPP/7444+/6ouVk1z/JyUg7gZAzQKo+/0n/vifZ/nDv+QJIPH+b4UCqP38w7n8Ky4Akc//FFwAqj//dm7//AmQ+/xn2CWu3fDbPgD9fv7e+x82mb+wqR/9/H81//z9L5H+CRvArBeA3zY8KfXNT1DWBeDsn7D/Mcy/6gbYIP+y+5/xj/Cv/AKEAP80/Rr+ld7/oUqAzD/1BUD9bf2d3n+kSYDIP/f9T6YFIPDPfv+XaQHs+xd8/5vCf+99Bxv6jv6WCdj1r6Bv6a+5/ntp5ulvmAAvf1f9Yv7hw2+YAAP/BP21iovxX9O3vjPTq/j3ljD8dgWg9V/Ut78xZ5QApX+a/uq08/Vf1fe4L9vz/XtLG36rBGj8c/VtZoDcvy/rez2VYNGt2L+3bP1U/w19v4dSDDrevv5/Vfuxw2/Stcj/adhgfYPOBfXf6+gn+D+3D578Nt3v+r+Il6GvDmDy/U+ivjaEmX+Wfg3/MVqWvy6Ijf9oefq6MCb+ufqqQBb+2fqaUHr/ka+vCKb2H62Avjyc1r+Ivjigzn+U0ZeGVPmP5q5/OTna8Xl38Mdf5K/Pz14PTq2F/vdfiDOw14Nba33966dIS2yNP/7C+T/nVM7/9R7cWivW/+vuPNX6v9ODU2vO//jjjz/+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABgxV+KkUgM",
+"en_fondo": [
+[
+3,
+9,
+0,
+84,
+128,
+[
+1,
+17,
+48
+],
+false
+]
+],
+"actores": [
+[
+0,
+0,
+0,
+128,
+80,
+0,
+false
+],
+[
+1,
+10,
+0,
+42,
+128,
+1,
+false
+],
+[
+5,
+8,
+0,
+192,
+128,
+2,
+false
+]
+]
+},
+{
+"texto": [
+"MORBIS WAS HANDED OVER TO",
+"THE AUTHORITIES, LOCKED IN",
+"HIS OWN BROKEN POD."
+],
+"fondo": [
+[
+15,
+33,
+48,
+17
+],
+[
+15,
+33,
+0,
+16
+],
+[
+15,
+33,
+26,
+17
+],
+[
+15,
+15,
+32,
+40
+]
+],
+"sprites": [
+15,
+15,
+15,
+15,
+15,
+15,
+15,
+15,
+15,
+15,
+15,
+15,
+15,
+15,
+15,
+15
+],
+"dibujo": "eNrtnEmypCAABbkB9JZd3cD7n661yioRB8bPZOamIzR+Qz5UEKSkBAAAAAAAAICn8Roc/PHHH3/88ccff/wD/aeF5/pPU98BJPpPU+cBpPlPU+8B/LV/6++jCeVNNo/yn86Ir0Nv1/805QsA/1D/fDdDn9e/FAuyg+dfdX9HzWr3/3EPd39/V+1qvv8s/78w8S7Q29/ZPNX8vwUIC78yPQNIH5/9pb1S6uj/jmBw/9l6kb/y90jAxz/L+PRP9IVc9a/8P4+Cm9Ld/p79cwX/X+Pf+hspnNTE6e87PivvP1fd2/94Ray16td/px/iv8+i2+vfvPqj/UW3z79980f7f8532P9l9c/wBtSZ/1axR/kfqyNln/5Bz7/bWizXQJf+fv2fT+GyQ3/P8U+e2Z0W/f3Gv4X0233/eY3rn+H9t2//9PmP3v1T57/697+c/yy7FFTV/3T++zH+MvA4/kP5y4gzg4x/Gtp60Mj3f92t/+OPP/7445+tCs/0/02FqCoJVPaX5mRwjQTq+u/s3wk8yn+bBdwmBB/kb+rXCqDm++9Ov1IAFef/LH3jwPj+2wz4iX/JCeAo/9QNL8u0p7r2V+WWP6L8k3f8zP7KGPZY/kUDiPBP/957WQE11wD3+suphtf/0j/3F29pZQWgTP85ATmo/3LvfyWP45/Nv0wAgf7pex5W/fv7v1wAQf459rxI8dV2+Kvm/HPsefo2/y8As7CdfpkLoLz/1sry3l+15v/K2fxr++9Ls/yFHO35Z/irC/+tJ2jQP7X/M9tfyTN/oyNs0z+tONN/icBiNywY2v/k6reGQYP6C19/MbL/sfN/iH/Ijx0k++vm5n+K/tqDnnmwv15pav6vmL42aMn/86mjuiXmG2h5rX+TQJXv/10BROjPirvK6iOtzH+/+4B3AnJ7Bzb+FZ/zofrarK8+pZH5/2371tH/ezxIf9X71Vhf0cj6h+kpNn9hHJcRD7pfpbX2TqDO+o9rd6OQUc95p/0xgHrrX7fbm6N6Oe2hbydQcf0zg719p3vYWwHUXP8+iyCwSNtf+9GE/zGC4PJ0LI34WxVIGuPGJdD1779qnRxAz/5apweAf7f+WmcIoF9/rXME8Gh/3bG/xj9HAL3660y4/P8NDv74O/1/d93uT4c4Svvjjz/+fv7jPQhpf/zxx9/tP+YgkPbHH3/87/3HfQGm/fHHH3/8AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgF/8BQ1K5MA==",
+"en_fondo": [],
+"actores": []
+},
+{
+"texto": [
+"THE RUINS BECAME A HIDDEN",
+"SANCTUARY, WHERE MUTANTS",
+"COULD LIVE IN PEACE."
+],
+"fondo": [
+[
+15,
+33,
+16,
+0
+],
+[
+15,
+33,
+26,
+41
+],
+[
+15,
+8,
+26,
+41
+],
+[
+15,
+15,
+32,
+40
+]
+],
+"sprites": [
+15,
+15,
+32,
+40,
+15,
+22,
+38,
+8,
+15,
+1,
+17,
+48,
+15,
+21,
+38,
+5
+],
+"dibujo": "eNrt28FymzAUQFH/QVhrx9L//4OdNs6U2lh6CGoJce4mE08y5DzsCJH460uSJEmSJF2tefD4+fn5+fn5+fn5+fn5+fn/vz89uqI/PXUtf1rpQv6UuhhAI/+39v67thNo4/+rf53ABfz/8psOoIX/md9yAK389/v7AQzuTyV/Gtqfyv7EP6w/RfxpeH/K8i/gTzn+uP6FMcP/3AAa+tev/wtzuG2sa3+w5fdPj25TsAH8ywlc05/q/dMJ/ZlLogv4s5uC7f7pZP78rmh4f2FbWOGf+rz+C/BX7gs8r+8le+ki4Ez+tDj/mxrFnyr9U3/7f/4af6r0T93d/6v5/T+If65c//f4p/P48/cFpoMHsNV/21noIihzXyC3/ucee3cRsNVfc/21/Ppdu8Dc+V8I1y+LevLPh/ufTm94AI381RN4d/JfX6exATTzzwf6V1/bsQG089dNIMwPDqCl/88Mvg+zx/92e3c7gf/xA8yf8U+Hr/+h/XfufvzPYYL3QV+Pn9nd38rHrz3/h12GbfTHz37sFcDfiT80gJl/C39lAP365wh/ZP8c4PM39tfvvwvrf3kAq8cv3Wv52Ppf3H+Xz39+AOvHL/k/9fwP7L8D/rn4F/A+/bH9d8BffF9Al/7o/jvin2P//9GTP77/jvjz7wvq0L9l/xnyL+8LbPWM4n/3eGv/0fvvrf7u1v+d+6+znX9+/iP3H/z8/Odd//euv2df//fO/+zPf35+fn7+a/it/57//Pz8/Pzj+1P6+Uf8MT/yl/xjD4C/6B86fn5+fn5+fn7+Ff/ze7EH+pw/8vwfdwD8G/z3py3kAJ/7/c/Pz8/Pz8/Pz8/Pzy9JkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkmr7Bfr4lEQ=",
+"en_fondo": [],
+"actores": [
+[
+2,
+1,
+0,
+100,
+136,
+0,
+false
+],
+[
+3,
+9,
+0,
+182,
+136,
+2,
+true
+],
+[
+5,
+8,
+0,
+62,
+65,
+3,
+true
+]
+]
+},
+{
+"texto": [
+"IF DANGER EVER RETURNS,",
+"THE CHEETAHMEN WILL",
+"BE READY."
+],
+"fondo": [
+[
+39,
+4,
+20,
+22
+],
+[
+39,
+15,
+18,
+34
+],
+[
+39,
+15,
+23,
+7
+],
+[
+39,
+15,
+32,
+40
+]
+],
+"sprites": [
+15,
+15,
+15,
+15,
+15,
+15,
+15,
+15,
+15,
+15,
+15,
+15,
+15,
+15,
+15,
+15
+],
+"dibujo": "eNrt2ctu6jAUBdBJ55aqqp4iJvD/X3jp40YJhSQmbnB91pKiEuQi9olfCS8vAAAARPD2FvtQgdiHCgAAAFG8v8c+VCD2oQIAAERyOsU+VIDY4x8AAAAAJs6DyNkD1uB8R+z0MSpwXhA8fucFmCQ9DIIU4Hb4nyXoPv7hps4LsBS/8wIspp9UoN/8h8OaAgSN320B1sbvtADr4/dZgIL4QwGixu+wAMHzF8bvrgCl8f8XQP6Y3b+zAVAev68OIH/o/I/E76kA8ssvf+/5X3e2U6yUpmcf4uRPKY/TXl5/nKeZ/MfB9Ovee//yn0Xth7d3iZ8v0jj+Z/6bBejx+k/zf774Ok1R+v+oAF9/vs+S/FdKB/54EBcN/OOe8/+oABGv/yT/RJj1f7oEnHIKtv8pz796Jvgxe5RsAU7PKUC06x8+/1UB5L+fv2wLcL9+qz7ntGMBUuT+P70FbiZ/aoz8RSP4Rg8q2AK4/vKvklPddvLP51+5BXj4HuI6f64VK29t8qTrn+Wv063zxgbPGv+50qiunX9mJpjZa96fOX47/2LjRq//3PcKnr9sUdu4lDxv/c+VFvVcJ//SFmDt78gLW4Bm8++//8uV9nRZ/sfnkmfu/3cowIr8D/0CWHbT33T+5q5/zQmw5fw7LADLn9Ri/nobwLL8e8wE1fNvWv2a3P/VvAHOveffePvTaP6KDwDX3P/tuAWo1W//+POvSo9A8+ZGfzp/3t5JWnz+V/Pp71K7198Z8cctz/9qx59rGf33PwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYLt/3kfRaA==",
+"en_fondo": [
+[
+0,
+0,
+0,
+136,
+112,
+[
+15,
+32,
+40
+],
+false
+],
+[
+2,
+0,
+0,
+168,
+112,
+[
+15,
+32,
+40
+],
+false
+],
+[
+4,
+0,
+0,
+200,
+112,
+[
+15,
+32,
+40
+],
+false
+]
+],
+"actores": []
+}
+]
