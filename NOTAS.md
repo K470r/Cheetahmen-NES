@@ -55,6 +55,9 @@ Direcciones de abajo: banco de la etapa 1 si no se dice otra cosa; en los demás
 - Espacio: el banco 7 tiene unos 32 KB libres y hay tres bancos CHR de 8 KB sin usar (13, 14 y 15).
 - Música: una sola canción, la misma en la introducción (solo la melodía) y en las seis etapas. El menú no tiene.
 - Letras: la página del menú trae mayúsculas, números y ! # ' + - . / ?. No tiene coma; se hace bajando el apóstrofo.
+- Guion: ocho escenas fijas con texto en inglés (guion.py): derrumbe, cápsula, los tres actúan, consola de los collares, Aries invierte la señal, entrega de Morbis, santuario y amanecer. Falta el visto bueno antes de programarlas.
+- Choque con el juego: el último jefe de la etapa 6 es un buitre, no Ape Man. No hay ningún simio entre los personajes.
+- Las ocho escenas usan de 60 a 187 losas de fondo cada una; juntas caben en los tres bancos CHR libres si comparten página de dos en dos. Hay que pasar el MMC1 a bancos CHR de 4 KB durante el final.
 - pruebas/final/: arma las pantallas con datos sacados del volcado y comprueba losas (256), sprites (64 y 8 por línea) y paletas.
 
 ## Pruebas
