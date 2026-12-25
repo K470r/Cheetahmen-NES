@@ -58,6 +58,7 @@ Direcciones de abajo: banco de la etapa 1 si no se dice otra cosa; en los demás
 - `aplicar.html` repite en JavaScript lo de parche.py y voz.py, sin red (su propia regla de seguridad la bloquea). Al final compara el SHA-1 y no entrega nada si no coincide.
 - La conversión usa tanh, que puede variar en la última cifra de un navegador a otro; por eso se redondea a 20 bits antes de seguir. Probado cambiando esa cifra a propósito: sale la misma ROM.
 - `pruebas/pagina.mjs` abre la página desde el disco con jsdom y le da volcados buenos y malos.
+- Probada también en un navegador real, en Windows (24 de diciembre de 2026): la página funciona.
 
 ## Pruebas
 - pruebas/: copiar mapper1.js y mapper228.js a jsnes 3.1.0 y registrarlos; hace falta una llamada a TRACE por instrucción en cpu.js.
