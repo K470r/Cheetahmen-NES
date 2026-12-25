@@ -1,4 +1,4 @@
-import sys,os;os.chdir('/tmp/w');sys.path[:0]=['/tmp/w/fin','/tmp/w']
+import sys,os;A=os.path.dirname(os.path.abspath(__file__));sys.path[:0]=[A,os.path.dirname(A)];os.chdir(os.path.dirname(A))   # se corre desde pruebas/
 from comp import *
 from meta import Lv
 from PIL import ImageFont
@@ -204,7 +204,7 @@ grande(s,26,"THE END",3)
 F.update(F0);G.append((s,'Si el peligro regresa, los Cheetahmen\nestarán listos. Fin.'))
 
 import zlib,base64,re,json
-fuente=open('/tmp/w/fin/guion.py').read()
+fuente=open('final/guion.py').read()
 textos=[re.findall(r'"([^"]*)"',m) for m in re.findall(r'^texto\(s,\[(.*?)\]\)',fuente,re.M)]+[["IF DANGER EVER RETURNS,","THE CHEETAHMEN WILL","BE READY."]]
 pals=[]
 OUT=[]
@@ -212,5 +212,5 @@ for n in range(8):
     s=G[n][0];q=[s.p[i*4:i*4+4] for i in range(4)]
     OUT.append(dict(texto=textos[n],fondo=q,sprites=[int(c) for c in s.sp],dibujo=base64.b64encode(zlib.compress(CAN[n],9)).decode(),
       en_fondo=[r[1:] for r in REG if r[0]==n],actores=[a[1:] for a in ACT if a[0]==n]))
-json.dump(OUT,open('/tmp/w/fin/escenas.json','w'),indent=0)
+json.dump(OUT,open('../fuente/escenas.json','w'),indent=0)
 print([len(o['dibujo']) for o in OUT],[len(o['en_fondo']) for o in OUT],[len(o['actores']) for o in OUT],textos[0])

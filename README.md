@@ -141,7 +141,7 @@ Comparte solo el parche `.bps` o la página, nunca los `.nes`.
 
 ## Datos técnicos
 
-NES 2.0, mapper 1 (MMC1, SLROM), 256 KB PRG + 128 KB CHR, sin RAM extra ni batería. Probado en emulador y en un MiSTer real. Falta probarlo en una NES real.
+NES 2.0, mapper 1 (MMC1, SLROM), 256 KB PRG + 128 KB CHR, sin RAM extra ni batería. Probado en emulador; la versión 7, también en un MiSTer real. El final se vio con una ROM de prueba que entra directo a él. Falta probarlo en una NES real.
 
 - `aplicar.html`: la página que crea la ROM. Se arma con `fuente/pagina.py`.
 - `fuente/`: el código de los arreglos y un ensamblador 6502 pequeño.

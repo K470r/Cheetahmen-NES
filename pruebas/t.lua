@@ -6,7 +6,7 @@ while n<4500 do
  if n>=3350 and n<3356 then joypad.set(1,{start=true}) end
  if n>=3500 then joypad.set(1,{right=true}) end
  emu.frameadvance(); n=n+1
- if shots[n] then gui.savescreenshotas("/tmp/w/o/fc_"..string.format("%04d",n)..".png") end
+ if shots[n] then gui.savescreenshotas("fc_"..string.format("%04d",n)..".png") end
 end
 emu.exit()
 os.exit()

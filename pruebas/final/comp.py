@@ -1,8 +1,8 @@
-import json,sys
-sys.path.insert(0,'/tmp/w')
+import json,sys,os
+sys.path.insert(0,os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from nespal import PAL
 from PIL import Image
-D='/tmp/w/fin/d/'
+D=os.path.join(os.path.dirname(os.path.abspath(__file__)),'d','')   # pantallas del juego, sacadas del volcado con vol.mjs y vol2.mjs
 class Esc:
     """pantalla NES: 32x30 losas, atributos 16x16, 4 paletas de fondo, sprites"""
     def __init__(s,n=None):

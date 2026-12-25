@@ -1,4 +1,4 @@
-import sys,os;os.chdir('/tmp/w');sys.path[:0]=['/tmp/w/fin','/tmp/w']
+import sys,os;A=os.path.dirname(os.path.abspath(__file__));sys.path[:0]=[A,os.path.dirname(A)];os.chdir(os.path.dirname(A))   # se corre desde pruebas/
 from comp import *
 from meta import Lv
 from PIL import ImageFont
@@ -198,7 +198,7 @@ grande(s,26,"THE END",3)
 F.update(F0);G.append((s,'Si el peligro regresa, los Cheetahmen\nestarán listos. Fin.'))
 ok=1
 for i,(s,c) in enumerate(G):
-    r=s.rev(f'escena {i+1}');n=len({p for _,p,_,_ in s.o});ok&=r and n<=256;s.img().save(f'/tmp/w/fin/g{i+1}.png')
+    r=s.rev(f'escena {i+1}');n=len({p for _,p,_,_ in s.o});ok&=r and n<=256;s.img().save(f'final/d/g{i+1}.png')
 print('TODO',ok)
 if __name__=='__main__':
     fu=lambda t,b=0:ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans%s.ttf'%('-Bold' if b else ''),t)
@@ -206,4 +206,4 @@ if __name__=='__main__':
         W=Image.new('RGB',(2*512+48,80+2*(480+80)),(28,28,34));d=ImageDraw.Draw(W);d.text((16,20),'El final: escenas %s'%('1 a 4' if h==0 else '5 a 8'),font=fu(34,1),fill=(255,255,255))
         for j in range(4):
             s,c=G[h*4+j];x=16+(j%2)*528;y=80+(j//2)*560;W.paste(s.img().resize((512,480),0),(x,y));d.multiline_text((x+4,y+486),f'{h*4+j+1}. '+c,font=fu(20),fill=(225,225,230),spacing=4)
-        W.save(f'/tmp/w/fin/guion-{h+1}.png')
+        W.save(f'final/d/guion-{h+1}.png')

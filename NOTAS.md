@@ -60,7 +60,7 @@ Direcciones de abajo: banco de la etapa 1 si no se dice otra cosa; en los demás
 - Pantallas de 1 KB sin comprimir en $8400 a $A3FF. Se cargan con la imagen apagada; la paleta sube y baja en cuatro pasos.
 - Música: el motor ($B7A0 a $BEC5) y la canción ($DFB0 a $E84E) del banco 1, en las mismas direcciones. En las escenas 1 a 7 suena igual que en el juego. En la 8 empieza en la melodía (768 pasos adelantados en silencio) con otra tabla de notas que sube medio tono la b, re b, mi b y sol b: la canción queda en fa mayor. El triángulo, que ahí estaba callado, lleva un bajo nuevo.
 - Cada escena dura 480 cuadros. A, B o Start la pasan; la última solo termina con Start.
-- Probado: ocho escenas iguales al guion punto por punto; el jefe vencido jugando (4 veces) lleva al final y Start al menú; 40 000 cuadros en THE END sin colgarse; las ocho escenas se ven bien en la simulación del core de MiSTer.
+- Probado: ocho escenas iguales al guion punto por punto; el jefe vencido jugando (4 veces) lleva al final y Start al menú; 40 000 cuadros en THE END sin colgarse; las ocho escenas se ven bien en la simulación del core de MiSTer. El 24 de diciembre de 2026 se vio también fuera de las pruebas, con una ROM que entra directo al final.
 
 ## Parche y página
 - El .bps no lleva las voces de golpe: su sitio va en ceros y `con_voces` (parche.py) las convierte desde el volcado. Con ceros, el canal DMC se queda en su nivel más bajo y no suena nada; tarda lo mismo, así que el juego corre igual cuadro por cuadro.
