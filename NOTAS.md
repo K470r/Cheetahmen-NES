@@ -45,6 +45,11 @@ Direcciones de abajo: banco de la etapa 1 si no se dice otra cosa; en los demás
 - **Parado en el aire al bajar (etapa 2):** antes de mover el fondo, el juego mira si hay roca encima, como si se subiera ($ABBD). Al pasar bajo la plataforma triangular o la pared derecha, la pantalla dejaba de bajar y el jugador quedaba andando en el aire. También en el original. Ahora esa comprobación no se hace mientras se baja.
   Además, en el borde derecho (x mayor de 239) se pisaban losas de la pantalla siguiente, que no se ven; el jugador ya no pasa de ahí en ese tramo ($917A y $B5FB).
 - **Escrituras a la pantalla:** el original volvía a escribir $2000 y $2005 después de calcular el desplazamiento, muchas veces con la imagen ya saliendo (hasta 11 % de los cuadros en la etapa 3). Ahora se escriben una vez al principio del cuadro ($FF78). También se dejan pasar los intervalos ya empezados, y al cargar un nivel la pantalla se enciende dentro del intervalo vertical.
+- **Salto infinito (etapas 2 y 3):** un golpe en el aire pone $64 a 0, y la rutina de salto solo miraba $64 para saber si hay piso. En el original se llegó a 39 saltos seguidos sin apoyarse, y así se pasa por encima del borde superior. Ahora, si hay un golpe en marcha, se comprueba el piso de verdad antes de saltar.
+- **Jefe rematado al tocarlo:** la vida del jefe ($06C4+i, bit 7 = jefe) bajaba a 0 por contacto sin pasar por la rutina que termina la etapa. Jugando al azar contra el jefe, en el original quedaron bloqueadas 13 de 20 peleas en la etapa 2 y 18 de 20 en la 4; ahora ninguna.
+- **Cuartos secretos y número de etapa:** hay tres: etapa 1 (losa $F1), etapa 3 (hoyo, columnas $60 a $7F) y etapa 5 (hoyo, desde la columna $49). El cuarto es el nivel 9 ($0338/$0339 = 8), con una vida extra y un portal. El portal sumaba uno al número: la etapa 4 decía 3, y desde la 5 se pasaba a un nivel 9 o 10 que no existe, con datos de otra cosa. Ahora los bancos 3, 4 y 5 ponen su propio número al arrancar.
+- **Colores del principio (etapas 3, 4 y 5):** el contador $06E9 no se ponía a cero y solo volvía a 0 si pasaba justo por su tope. Si empezaba más arriba leía colores de cualquier sitio, entre 90 y 170 cuadros. Ahora vuelve a 0 desde cualquier valor mayor. La pantalla está apagada mientras se carga.
+- **Notas colgadas:** se calla el sonido ($4015=0) antes de cada cambio de banco; antes una nota quedaba fija de 8 a 12 cuadros.
 - **Dibujos corridos:** el ataque a la izquierda de la etapa 4 (sprite 16) y la 5 (sprite 13) se dibujaba 16 y 12 píxeles a la derecha.
 
 ## Pruebas
@@ -69,11 +74,39 @@ Direcciones de abajo: banco de la etapa 1 si no se dice otra cosa; en los demás
 
 ## Otros errores vistos (sin tocar)
 - Tocar a un enemigo lo mata y quita uno de los cuatro puntos de vida ($0334); al cuarto se pierde una vida. Es igual en el original.
-- Hay un premio que da una vida extra (tipos 3 y 4, etapas 1, 3 y 5), pero no apareció en ningún recorrido.
+- El premio que da una vida extra (tipos 3 y 4) está en los cuartos secretos de las etapas 1, 3 y 5.
 - El juego no tiene final: al terminar la etapa 6 vuelve al menú.
+
+## Fallos conocidos revisados
+Lista que circula de fallos del juego, comprobada en el original y en la versión 8. "Azar" quiere decir partidas jugadas por el emulador con botones al azar.
+
+| # | Fallo | En el original | Versión 8 |
+|---|---|---|---|
+| 1 | Salto infinito | Cierto, solo en las etapas 2 y 3 | Corregido |
+| 2 | Salir por el borde superior | Cierto, consecuencia del 1 | Corregido |
+| 3 | El pozo de la etapa 5 lleva a un nivel roto | Cierto | Corregido: sigue a la etapa 6 |
+| 4 | El jefe final aparece en ese nivel roto | No se reprodujo aparte; dependía del 3 | Ya no se puede llegar |
+| 5 | La etapa 4 dice "LEVEL 3" | Cierto, viniendo del cuarto secreto de la 3 | Corregido |
+| 6 | La etapa 6 dice "LEVEL 5" | Cierto solo si se arrastra el 5 | Corregido |
+| 7 | Parpadeo al entrar a la etapa 4 | Cierto, también entrando normal | Corregido |
+| 8 | Fondo amarillo al empezar la etapa 4 | Cierto, misma causa que el 7 | Corregido |
+| 9 | Texto de Apolo ilegible | Cierto | Corregido desde la versión 4 |
+| 10 | Fallo compartido con Billy Bob | Es otro juego del cartucho | No aplica: la ROM no lo trae |
+| 11 | Carga niveles 9 y 10 | Cierto, igual que el 3 | Corregido |
+| 12 | La cámara se bloquea | Cierto en la escalera de la 1 y la caída de la 2 | Corregido en las versiones 6 y 7; 0 casos nuevos en 640 partidas al azar |
+| 13 | Jefe muerto y la etapa no termina | Cierto, etapas 2, 4 y 6 | Corregido |
+| 14 | El contacto con el jefe quita toda la vida de golpe | Cierto: un punto cada 2 cuadros | Corregido: unos 20 cuadros sin daño entre golpes |
+| 15 | Zonas de golpe | Cierto | Corregido desde la versión 4; 0 fallos en 24 000 casos |
+| 16 | Enemigos que se atraviesan sin daño | Cierto, misma causa que el 15 | Corregido |
+| 17 | Golpear en el aire cancela la caída | No se reproduce: la caída sigue después del golpe (170 golpes) | Igual |
+| 18 | Retroceso errático | El juego no tiene retroceso | No aplica |
+| 19 | Se pierden vidas o puntaje entre etapas | No se reproduce en los cinco cambios, con 1 y 2 jugadores | Igual; los corazones se rellenan, por diseño |
+| 20 | Depende del menú de Action 52 | Cierto | Corregido: arranca solo |
+| 21 | Música en las transiciones | Cierto en parte: una nota fija de 8 a 12 cuadros al cambiar de etapa | Corregido |
 
 ## Recorrido completo
 - explora.mjs (vida infinita; caer a un hoyo sí cuenta) llegó al final de las seis etapas con la ROM completa, incluido el jefe final. Cada etapa se probó por separado, entrando con el salto de banco normal.
 - Repetido con los botones nuevos y la etapa 1 sin barreras: las seis etapas se terminan otra vez.
 - Versión 7: las seis etapas completas desde el comienzo; 380 muertes repartidas por las seis y 70 durante la caída de la etapa 2, sin muertes solas al volver; 3 450 caídas en la etapa 2 sin quedarse en el aire; 116 golpes sin cortar la música.
+- Versión 8: las seis etapas completas otra vez, cada una desde su comienzo; 70 muertes repartidas por las seis sin muertes solas al volver; 0 saltos desde el aire en las etapas 2 y 3; marcador igual a la memoria en las seis.
 - Los saltos más justos están en la etapa 5, columnas 132 a 143, y son iguales que en el original.

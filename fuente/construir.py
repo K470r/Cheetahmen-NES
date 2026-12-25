@@ -82,7 +82,7 @@ cambia: sta $e000 ; A = banco*2 -> 32 KB
             print('banco %d $%04X CHR %d -> %d'%(n,0x8000+m.start(),k,CHRS.index(k)))
         for m in re.finditer(rb'\xa9(.)\x85\xfe\xa9(.)\x85\xff\xa9(.)\x4c\x12\x80',code[:0x4000],re.S):
             a=m.group(1)[0]|m.group(2)[0]<<8;p=a>>6&31
-            r.asm(n,0x8000+m.start(),"lda #%d\n jmp $%04x"%(BANCOS.index(p)*2,CAMBIA))
+            r.asm(n,0x8000+m.start(),"lda #0\n sta $4015\n lda #%d\n jmp $%04x"%(BANCOS.index(p)*2,CAMBIA),max=13)  # sin notas colgadas mientras carga
             print('banco %d $%04X salto a banco %d'%(n,0x8000+m.start(),BANCOS.index(p)))
     # arranque en frio: banco 7, $C000
     ser=lambda v,reg:"\n".join(" lda #%d\n sta $%04x"%(v>>i&1,reg) for i in range(5))+"\n"
@@ -763,6 +763,9 @@ p1: ldy #0
  rts
 cifras: .byte %s
 """%(I,z,w(f),w(k),','.join('$%02x'%x for x in N)),max=z-a)
+    # los tres cuartos secretos (etapas 1, 3 y 5) usan otro banco de dibujos, con esas losas vacias
+    o=0x2000+0xf3*16;d=CHRS.index(59)*0x2000+0xf3*16;assert not any(r.chr[d:d+192]);r.chr[d:d+192]=r.chr[o:o+192]
+HUECO=[0xf700,0xf500,0xf300,0xf300,0xf300,0xf010]   # sitio que dejo la voz original en cada banco
 NMI=0xff78
 def cuadro(r):
     """Escrituras a la pantalla en su sitio. El juego terminaba a veces la rutina de cuadro con el siguiente intervalo
@@ -897,7 +900,21 @@ def encender(r):
     for L in range(6):
         z=r.buscar(L,'4c .. .. ea ea ea ea ea ea ea ea ea ea ea ea ea ea ea')+3
         r.usado[L]-=set(range(z-0x8000,z-0x8000+15))
-        r.asm(L,z,"pha\nw: bit $2002\n bpl w\n pla\n sta $2001\n rts",max=15)
+        S=r.asm(L,HUECO[L]+0xa0,"""
+ pha
+w: bit $2002
+ bpl w
+ lda $5e         ; mientras se carga la pantalla (estado 1) queda apagada: se veia a medio dibujar y con otros colores
+ cmp #1
+ beq w1
+ pla
+ sta $2001
+ rts
+w1: pla
+ and #$e7
+ sta $2001
+ rts""")
+        r.asm(L,z,"jmp $%04x"%(HUECO[L]+0xa0),max=15)
         import re as _re
         B=bytes(r.b[L]);c=bytes([0x20,z&255,z>>8])
         a=_re.search(b'\x20..\xad\x3c\x03\x09\x18(\x8d\x01\x20)\x8d\x3c\x03\xad\x17\x03',B,_re.S).start(1);r.poner(L,a+0x8000,c)
@@ -910,6 +927,82 @@ def reaparecer(r):
         a=r.buscar(L,'a9 00 8d 17 03 8d 18 03 8d 73 03 8d')+8
         assert re.search(rb'\x8d\x73\x03',bytes(r.b[L][a-0x8000-60:a-0x8000]))
         r.poner(L,a,b'\x8d\x13\x03',viejo=b'\x8d\x73\x03')
+def rematar(r):
+    """Rematar a un jefe tocandolo: el juego comparaba la vida del jefe con 0 sin quitarle la marca de jefe (bit 7), que si
+    quita cuando el golpe es del arma. El jefe desaparecia como un enemigo cualquiera y la etapa no terminaba nunca."""
+    for L in range(6):
+        if L in(2,4):
+            a=r.buscar(L,'b9 c4 06 38 e9 01 48 d0 0c a0 3b b1 26 29 80 f0 04 68 4c .. .. 68 99 c4 06')
+            v=bytes(r.b[L][a-0x8000:a-0x8000+25]);n=bytes.fromhex('c901d00ba03bb1262980f00b4c')+v[19:21]+bytes.fromhex('b9c406e90199c406eaea')
+        else:
+            a=r.buscar(L,'b9 c4 06 38 e9 01 48 d0 04 68 4c .. .. 68 99 c4 06')
+            v=bytes(r.b[L][a-0x8000:a-0x8000+17]);n=bytes.fromhex('c901d0034c')+v[11:13]+bytes.fromhex('b9c406e90199c406eaea')
+        assert len(n)==len(v);r.poner(L,a,n,viejo=v)
+def salto_en_el_aire(r):
+    """Etapas 2 y 3: mientras dura un golpe el juego no hace caer al jugador y pone $64 (caida) en 0, y con $64 en 0 deja
+    saltar. Golpeando y saltando a la vez se subia sin fin, hasta salir por arriba y aparecer abajo. La etapa 4 ya lo
+    evitaba. Ahora, si hay un golpe en marcha, se mira que de verdad haya piso debajo."""
+    for L in(1,2):
+        a=r.buscar(L,'ad 73 06 29 04 f0 03 4c .. .. a5 64 f0 03 4c')+10
+        k=r.buscar(L,'a9 01 85 63 a9 03 20 .. .. d0',2)[1]+7;choca=r.b[L][k-0x8000]|r.b[L][k-0x7fff]<<8
+        S=r.asm(L,HUECO[L],"""
+cual=$07ee
+suelo: lda $64
+ bne no
+ lda $0673
+ and #$01
+ beq si
+ lda $0491
+ pha
+ lda $06dc       ; se mide con el dibujo de antes del golpe
+ sta $0491
+ lda #3
+ sta cual
+s1: ldx cual
+ lda pisos,x
+ sta $63
+ lda #3
+ jsr $%04x
+ bne s2
+ dec cual
+ bpl s1
+ lda #0
+ sta $63
+ pla
+ sta $0491
+no: pla             ; sin piso no hay salto
+ pla
+ rts
+s2: lda #0
+ sta $63
+ pla
+ sta $0491
+si: rts
+pisos: .byte 0,1,2,$12
+"""%choca)
+        r.poner(L,a,bytes([0x20,S['suelo']&255,S['suelo']>>8])+b'\xea'*4,viejo=bytes(r.b[L][a-0x8000:a-0x8000+7]))
+def numero_de_nivel(r):
+    """Los bancos de las etapas 1 a 3 ponen su numero de nivel ($0338/$0339) al arrancar; los de la 4, 5 y 6 seguian con el
+    que traian. Desde el cuarto secreto de la etapa 3 la 4 decia "LEVEL 3" (y las siguientes 4 y 5), y desde el de la 5 el
+    numero 9 no existe en la tabla de la 6: cargaba datos cualquiera y se caia al vacio hasta perder todas las vidas."""
+    for L in(3,4,5):
+        a=r.buscar(L,'a0 00 b1 26 8d 3a 03 c8 c8 c8 b1 26 8d 12 03')
+        S=r.asm(L,HUECO[L]+0x80,"""
+nivel: lda #%d
+ sta $0338
+ sta $0339
+ ldy #0
+ lda ($26),y
+ sta $033a
+ rts
+"""%L)
+        r.poner(L,a,bytes([0x20,S['nivel']&255,S['nivel']>>8])+b'\xea'*4,viejo=bytes.fromhex('a000b1268d3a03'))
+def colores(r):
+    """Etapas 3, 4 y 5: el contador de la animacion de colores ($06E9) no se pone a cero al empezar y solo vuelve a 0 si pasa justo
+    por su tope. Si empezaba mas arriba, daba toda la vuelta leyendo colores de cualquier sitio: en la 4 el fondo
+    parpadeaba en amarillo, azul y blanco unos tres segundos. Ahora vuelve a 0 desde cualquier valor mayor."""
+    for L,t in((2,0x46),(3,0x0c),(4,0x0c)):
+        a=r.buscar(L,'c9 %02x d0 05 a9 00 8d e9 06'%t);r.poner(L,a+2,b'\x90',viejo=b'\xd0')
 def main():
     if len(sys.argv)!=3:raise SystemExit('Uso: python construir.py action52.nes carpeta_salida')
     vol,sal=sys.argv[1:];orig=volcado(vol);os.makedirs(sal,exist_ok=True)
@@ -919,7 +1012,8 @@ def main():
     r=Rom(vol);separar(r);diagonal(r);musica(r)
     d=r.guardar(os.path.join(sal,'Cheetahmen-2-diagonal-musica.nes'))
     open(os.path.join(sal,'Cheetahmen-2-diagonal-musica.bps'),'wb').write(bps(orig,d))
-    r=Rom(vol);separar(r);diagonal(r);musica(r);golpes(r);texto_apolo(r);saltar(r);arena(r);vida(r);marcador(r);cuadro(r);bajada(r);encender(r);reaparecer(r)
+    r=Rom(vol);separar(r);diagonal(r);musica(r);golpes(r);texto_apolo(r);saltar(r);arena(r);vida(r);marcador(r);cuadro(r);bajada(r);encender(r);reaparecer(r);rematar(r)
+    salto_en_el_aire(r);numero_de_nivel(r);colores(r)
     d=r.guardar(os.path.join(sal,'Cheetahmen-3-completo.nes'))
     open(os.path.join(sal,'Cheetahmen-3-completo.bps'),'wb').write(bps(orig,d))
 if __name__=='__main__':main()
